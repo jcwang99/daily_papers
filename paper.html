@@ -1,172 +1,268 @@
-<div id="news-summary-container" style="max-width: 800px; margin: 0 auto; padding: 20px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;"><h2><strong>AnyPrune: Optimization-Free Pruning for Any Feedforward 3D Gaussian Splatting Pipeline（AnyPrune：面向任意前馈三维高斯泼溅管线的免优化剪枝）</strong></h2>
-<h4><strong>核心问题：</strong>前馈3D高斯泼溅（3DGS）管线可通过单次前向从图像重建场景，并实时渲染，但生成的高斯数量远多于忠实渲染所需，尤其输入视图较多时，显著增加内存与存储开销。</h4>
-<h4><strong>现有局限：</strong>现有剪枝方法要么需要昂贵的重新优化，违背单次前向目的；要么依赖简单策略，未充分利用可用信息。</h4>
-<h4><strong>方法贡献：</strong>提出 AnyPrune，一种基于 Transformer、免优化的剪枝模块，可叠加于任意前馈3DGS管线。它通过在冻结的目标前馈管线上进行短时单GPU训练，学习并利用管线特定的冗余模式来移除不必要的高斯。</h4>
-<h4><strong>实验结果：</strong>在多种前馈管线、数据集和输入视图数量下，AnyPrune 在多数设置中渲染质量优于现有免优化剪枝方法，并能泛化到未见数据集；在消费级GPU上约5秒剪枝160万高斯场，快于所有合并高斯或重新优化方法。</h4>
-<h4><strong>扩展能力：</strong>可与前馈管线内置剪枝结合，在中等剪枝比例下进一步剪枝，同时保持或提升渲染质量；还能建议场景特定剪枝比例，以保留大部分渲染质量。</h4>
-<hr style="border: 0; height: 1px; background-color: #eee; margin: 20px 0;">
-<h2><strong>Tracking Any Point with Agentic Visual Reasoning（基于智能体视觉推理的任意点跟踪）</strong></h2>
-<h4><strong>核心问题：</strong>通用视觉语言模型已在目标检测、视频识别等领域超越专家视觉模型，但点对应仍具挑战：它超越目标级识别，要求跨观测对同一物理表面点进行像素级定位，即使外观变化或点消失后重新出现。</h4>
-<h4><strong>方法：</strong>提出 AgenTAP，一种基于 VLM 的智能体，直接预测点坐标与可见性，并对视频进行主动推理；它从自身估计出发，自主选择检查内容，利用所得证据验证点身份并细化预测。</h4>
-<h4><strong>结果与贡献：</strong>使用 GPT-6 Astra 时，无需针对点对应任务微调，即在点定位和可见性预测上超越专家视觉模型；进一步利用 AgenTAP 在点消失后重识别物理点并重连碎片化轨迹，构建 EgoTAP-4D——真实长时第一视角视频中的 3D 点轨迹数据集。</h4>
-<h4><strong>意义：</strong>在采样的重现点上，AgenTAP 的预测接近人类一致性；将 EgoTAP-4D 加入 D4RT 训练可提升平均 3D 跟踪性能。</h4>
-<hr style="border: 0; height: 1px; background-color: #eee; margin: 20px 0;">
-<h2><strong>Efficient Data Fusion in Distributionally Robust Optimization（分布鲁棒优化中的高效数据融合）</strong></h2>
-<h4>该论文研究如何融合来自相关但不同群体、隐私保护汇总统计或同一数据互补统计描述等碎片化证据，以支持不确定性下的决策。分布鲁棒优化（DRO）可为每个数据源构造一个模糊集，并对这些模糊集交集内的所有分布进行对冲，从而融合证据；该方法比将各源聚合为单一模糊集更不保守，但计算成本很高。</h4>
-<h4>作者指出，精确重构的计算量随数据源数量指数增长，甚至判断交集是否非空也是 NP-hard 问题。论文证明融合 DRO 存在精确重构形式，其中各模糊集仅通过函数拉格朗日乘子耦合；将乘子限制为仿射决策规则可得到可在各模糊集上分解的上界，该上界对高斯参考分布周围 Wasserstein 球上的二次损失是精确的，并可证明优于 Minkowski 和、混合分布周围球等基于聚合的松弛方法。</h4>
-<h4>这些近似在重要特殊情形下具有有限锥重构形式，并可用次梯度方法处理弱凸损失，从而使融合 DRO 可应用于神经网络训练。</h4>
-<h4>在投资组合、报童模型和二分类实验中，仿射近似在可计算精确值的情形下接近精确值，扩展性显著优于精确方法，并在样本外表现上优于基于聚合的基准方法。</h4>
-<hr style="border: 0; height: 1px; background-color: #eee; margin: 20px 0;">
-<h2><strong>MELODI: Similarity-Identity Decoupling for Lightweight Ranking（MELODI：面向轻量级排序的相似度—身份解耦）</strong></h2>
-<h4>针对延迟受限的候选排序任务，论文提出相似度—身份解耦框架，将“目标—历史兼容性”与“仅目标信息”分离，以兼顾排序效果与轻量化效率。</h4>
-<h4>论文研究池化相似度的两种计算顺序：先相似度后池化（similarity-then-pool）与先池化后相似度（pool-then-similarity），并指出：对每个固定目标，相似度算子在其历史参数上具有线性性，是两种形式等价的充分条件，从而为更廉价的先池化后相似度形式提供依据。</h4>
-<h4>作者将该框架实例化为 MELODI（多头高效轻量身份与相似度解耦算子）。其相似度分支结合目标条件多头历史池化与单个无残差交叉层，且该交叉层对池化历史输入是线性的；身份分支则依具体问题而定。</h4>
-<h4>在公开基准数据集上，MELODI 达到或超过所评估的 target-aware 与 target-agnostic 基线。在两个大规模工业数据集上，其 AUPRC、NDCG 与 recall 等于或高于所评估的 target-aware 基线。处理器测量表明，在大候选数量下，其延迟低于所评估的 candidate-conditioned 基线，并可通过请求局部历史复用进一步降低延迟。</h4>
-<hr style="border: 0; height: 1px; background-color: #eee; margin: 20px 0;">
-<h2><strong>Latent-in-the-Middle: On the Security of Cross-Model Latent Communication in Multi-Agent Systems（潜在通信中间人：多智能体系统中跨模型潜在通信的安全性）</strong></h2>
-<h4>随着大语言模型在异构多智能体系统中协作增多，潜在通信（如跨模型KV缓存传输）能避免重复处理上下文、降低通信与预填充开销；但目标模型会消费并非自身编码的上下文，其安全对齐是否仍然有效成为关键问题。</h4>
-<h4>作者提出Chasm框架，揭示跨模型交接的三类新攻击面：源模型、映射器（mapper）以及交接机制本身。</h4>
-<h4>实验表明，潜在交接会显著削弱安全对齐与提示注入防御：目标模型原生仅遵循0.4%的基准提示注入，经源模型通过映射器迁移后最高遵循44.2%。</h4>
-<h4>在越狱攻击中，仅迁移即可使同模型族内攻击成功率提升最高24.6个百分点，零样本攻击提升最高69.2个百分点；通过映射器进行白盒优化可将攻击成功率提升至92.5%，而同一目标上普通GCG为37.5%。</h4>
-<h4>为缓解这些漏洞，作者提出轻量级目标侧缓存守卫，通过纠正传输缓存恢复目标模型的拒绝行为，显著降低上述攻击效果。</h4>
-<hr style="border: 0; height: 1px; background-color: #eee; margin: 20px 0;">
-<h2><strong>Learning World Models through Contrastive Identification of Actions（通过动作的对比识别学习世界模型）</strong></h2>
-<h4>论文提出对比动作识别（CIA）方法，用于学习潜在世界模型。现有方法仅靠预测无法明确表示应保留哪些动作相关差异；逆动力学虽提供辅助监督，但平方误差动作回归只能通过条件动作均值变化来奖励额外信息。CIA 从基于历史条件的行为提议中采样候选动作，并在其中识别实际执行动作，通过比较同一情境下合理的动作，促使模型学习由下一潜在状态提供、且超出历史信息范围的动作信息。理论上，在精确行为匹配下，CIA 能奖励那些不改变最优逆回归误差的动作信息，并通过受控学习示例验证该区别。实验表明，在五个视觉控制基准上，CIA 在不修改规划器的情况下，取得了高于基础世界模型和回归逆动力学基线的规划器平均成功率。</h4>
-<hr style="border: 0; height: 1px; background-color: #eee; margin: 20px 0;">
-<h2><strong>LookAnything: A Foundation Model for Holistic Gaze Following（LookAnything：面向整体视线跟随的基础模型）</strong></h2>
-<h4>人类注视是理解注意与意图的重要窗口，对社交信号分析、人机交互等应用至关重要。现有方法多依赖高度定制架构和头部裁剪、深度图等辅助输入，容易带来级联误差与推理开销；且通常单域训练、局限于孤立的视线跟随和热图输出，缺乏面向多样交互场景的灵活性与泛化能力。</h4>
-<h4>为此，论文提出 LookAnything 基础模型，统一多种以视线为中心的任务，实现整体视线跟随。该模型受益于大规模多任务与跨域训练，可灵活适应不同设置，生成点、框、热图、语言等多样输出，并支持广泛的视线中心定位、描述与推理。其核心创新是引入可学习视线先验查询，促进视线感知表示学习，从而无需外部辅助输入。</h4>
-<h4>为支撑该范式，作者构建 HoliGaze 综合语料与基准，包含 311K 问答对，覆盖 5 个能力维度和 9 类任务。</h4>
-<h4>实验表明，LookAnything 在整体视线跟随上持续优于 33 个领先视觉语言模型，并在 5 个传统目标检测基准上与专用专家模型保持较强竞争力。未见数据集评估和真实机器人部署进一步验证了其域外泛化能力与真实场景中的灵活适应性。</h4>
-<hr style="border: 0; height: 1px; background-color: #eee; margin: 20px 0;">
-<h2><strong>CoReQ: Condition-Aware Cross-Modal Repair and Quality-Guided Robust Collaborative Perception（条件感知跨模态修复与质量引导的鲁棒协同感知）</strong></h2>
-<h4>多车协同感知可利用不同视角缓解遮挡与感知范围受限问题，但恶劣天气造成的缺失回波和虚假回波会降低单车特征质量，并影响协同检测。</h4>
-<h4>LiDAR提供丰富几何信息，4D Radar具有强天气适应性，两者互补为退化观测下提升感知提供可能；关键在于如何依据当前观测条件调整跨模态修复，以及如何合理融合修复后可靠性仍不同的多车特征。</h4>
-<h4>为此提出CoReQ框架，包含条件感知修复与质量引导协同感知。条件引导双向跨模态修复模块CBCR从点云占用、密度和特征统计中提取车辆级观测条件，并据此调整LiDAR与Radar特征的双向校正。</h4>
-<h4>在融合方面，任务感知质量估计模块TaQE利用EMA教师的分类与定位信息构建监督目标，预测修复特征的空间质量；条件与质量引导融合模块CoQF将质量信息与内容匹配，并结合双方观测条件进行多车特征加权融合。</h4>
-<h4>在V2X-R和V2X-Radar-C上的实验表明，CoReQ在多种观测条件下具有竞争力，雪天条件下V2X-R的AP@0.7显著提升，并在对比的V2X-Radar-C方法中取得最高AP。</h4>
-<hr style="border: 0; height: 1px; background-color: #eee; margin: 20px 0;">
-<h2><strong>MYSTIQUE: Few-Shot Facial Identity Transfer with Performance Preservation（MYSTIQUE：保留表演的少样本面部身份迁移）</strong></h2>
-<h4>视觉特效中的身份迁移需将驱动图像中的人物身份替换为目标人物，同时保留原图的表情、光照、姿态和场景。</h4>
-<h4>由于配对真值稀缺，自重建训练容易让模型走捷径，从驱动图像复制身份线索，导致推理时发生身份泄漏。作者指出，泄漏可经任何读取驱动图像的输入进入。</h4>
-<h4>为此提出基于扩散模型的MYSTIQUE：从目标人物的多张照片提取身份，并通过独立输入流读取表情、光照和场景；采用多阶段训练解耦身份与其他信息。</h4>
-<h4>解耦策略包括：随机块掩码（边界不沿面部轮廓）、自增强（随机改变表情输入中的脸型但保持表情）、人脸随机化（替换表情与光照输入中的人物，真值仍为驱动图像）。推理时将光照输入扭曲到首轮生成的脸型上，以减少光照流中的脸型泄漏。</h4>
-<h4>评估结合人脸识别分数、人类判断及已知形状渲染脸的脸型指标。用户研究表明MYSTIQUE结果更像目标人物，脸型恢复最准确，且随目标照片增多，识别分数提升最大。</h4>
-<hr style="border: 0; height: 1px; background-color: #eee; margin: 20px 0;">
-<h2><strong>Exploratory Midtraining for Robot Policies（机器人策略的探索性中期训练）</strong></h2>
-<h4 style="font-weight: normal;">该研究指出，机器人策略主要依赖人类示范数据，偏重熟练行为，导致支撑自主改进所需的低层行为覆盖不足。作者提出一种“中期训练”方法，用于构建“连接行为覆盖”：覆盖机器人及其环境在挑战状态与可继续推进状态之间的多样低层行为，并考察其对下游适应和在线改进的支撑作用。</h4>
-<h4 style="font-weight: normal;">为此，作者构建β-Data数据集：通过对抗遥操作采集，由人类对手可逆扰动环境，操作员不重置并持续完成任务；随后用自然语言标注轨迹片段的局部结果，并以近期动作历史为条件微调预训练策略。所得策略能持续使用更多低层行为。</h4>
-<h4 style="font-weight: normal;">在仿真操作任务和三个真实机器人平台上，该方法相比标准示范训练具有更好的数据缩放规律、更强的零样本泛化和对额外rollout时间的更有效利用；在线微调时，只需更少rollout即可收集成功经验并达到更高成功率。结果表明，中期训练可同时提升任务执行鲁棒性，并为持续自主改进奠定基础。项目页：https://kshitiz-1225.github.io/exploratory-midtraining-robot-policies/。</h4>
-<hr style="border: 0; height: 1px; background-color: #eee; margin: 20px 0;">
-<h2><strong>Beyond Hard Tokens: Predictive Memory for Multimodal Protein Generation（超越硬标记：面向多模态蛋白质生成的预测记忆）</strong></h2>
-<h4>核心问题：多模态蛋白质语言模型通过迭代掩码解码统一序列与离散结构标记，为联合蛋白质设计提供了有前景的范式。但标准解码器每步仅保留少量新提交的硬标记，其余未解决位点被重置为相同的[MASK]嵌入，形成无记忆状态。在无固定外部锚点的开放式共生成中，这种无状态转换限制单步细化深度，使序列与结构两条轨道缺乏稳定的跨步骤软锚点，导致收敛缓慢或退化性重复崩溃。</h4>
-<h4>方法：作者观察到未提交预测具有显著的时间一致性，而非随机噪声，提出免训练的 Predictive Memory（PredMem）自条件递归，在步骤间传递这些软信念。每步将原始 logits 汇总为各残基的概率加权 Top-k 期望嵌入，并在下一步以仿射方式插值到符合条件的掩码输入中，且不增加去噪器额外成本。</h4>
-<h4>结果与结论：在 DPLM-2、DPLM-2.1 和 ESM3 上，PredMem 将无条件序列-结构共生成成功率分别提升 3.6、17.7 和 48.7 个百分点，同时改善质量-多样性权衡并抑制重复模式崩溃。对照诊断表明，这些收益主要来自无锚跨模态共同进化中的早期轨迹稳定，而非额外计算或简单熵降低，确立了 PredMem 作为多模态离散生成高效推理机制的价值。</h4>
-<hr style="border: 0; height: 1px; background-color: #eee; margin: 20px 0;">
-<h2><strong>Model Weights, Airlocks and Sandboxes: A Call for Technical Validation of Re-identification Tests under the EDPB Anonymisation Guidelines（模型权重、气闸与沙盒：呼吁在EDPB匿名化指南下对再识别测试进行技术验证）</strong></h2>
-<h4>EDPB 02/2026匿名化指南（2026年7月发布征求意见）以“可能访问数据的实体”为参照评估匿名性，将AI模型纳入适用范围并呼吁开展测试，但未规定再识别测试应如何设计与验证，也未说明其结果在多大程度上可作为证据。<br><br>基于对征求意见的回复，作者提出一个以安全处理环境为核心的框架：输出在发布前须经审查（即“气闸”），并区分不同发布形式与三类证据——形式证据、经验证据和间接证据。<br><br>文章提出七个开放问题（每个配有场景），并在三种情境中分析其技术面向：<strong>模型权重发布</strong>（机器学习模型的训练参数）、<strong>气闸审查</strong>，以及<strong>监管沙盒</strong>（监管机构监督开发与测试）。三种情境中的评估都取决于测试结果的可依赖程度，因为一次失败的再识别尝试可能只说明测试本身太弱。<br><br>借鉴其他监管领域的测量实践，作者呼吁将再识别测试作为测量方法加以验证，并明确其<strong>检测限、偏差和不确定性</strong>。</h4>
-<hr style="border: 0; height: 1px; background-color: #eee; margin: 20px 0;">
-<h2><strong>A Mesh for Every Moment（每一时刻的网格）</strong></h2>
-<h4>论文提出 MEMO（a Mesh for Every MOment），可从多台同步相机拍摄的完整动态场景中重建几何，并逐帧提取网格。</h4>
-<h4>现有动态高斯泼溅方法要么仅建模外观，要么只针对由前景掩码分割出的孤立对象；它们均通过 TSDF 融合或泊松重建恢复网格，固定网格限制了可捕获的细节。</h4>
-<h4>MEMO 的核心是受高斯过程启发的逐高斯运动模型：将每个高斯的位置和旋转随时间表示为时间高斯核的组合，使每个高斯在整个序列中始终保持为有效表面元素，并隐式携带动态几何表示，因此可在任意时刻从高斯定义的场中导出网格。</h4>
-<h4>针对真实捕获中常见但常被忽视的大幅快速运动，方法设计了基于轨迹的初始化，以闭式方式将每个高斯的初始轨迹拟合到点轨迹。</h4>
-<h4>在 Blender-Moments（包含 9 个动画场景、每帧均有真值网格的新基准）和两个真实数据集上评估：MEMO 的几何重建精度优于当前先进方法，并在新视角合成和训练时间上保持竞争力。</h4>
-<hr style="border: 0; height: 1px; background-color: #eee; margin: 20px 0;">
-<h2><strong>TopoCryptoEEG: End-to-End Encrypted Framework for Brainprint Authentication（TopoCryptoEEG：用于脑纹认证的端到端加密框架）</strong></h2>
-<h4><strong>问题与风险：</strong>脑纹认证可实现持续身份验证，但EEG数据隐私敏感。现有FLEA方案在“可信客户端”假设下仅保护提取特征；本文从理论和实验证明，若客户端被攻破并可访问明文查询特征与连续认证分数，攻击者经有限次交互即可精确恢复注册模板。</h4>
-<h4><strong>核心方案：</strong>提出TopoCryptoEEG，基于同态加密，在客户端加密预处理后的EEG数据；服务器在密文上完成特征提取、模板匹配、分数计算和阈值中心化。保护范围由“提取特征”扩展到“预处理EEG数据”，并消除被攻击利用的客户端明文特征接口。</h4>
-<h4><strong>效率优化：</strong>设计多窗口拓扑感知编码（MWTE）与线性融合拓扑分支模型（TopoFuse-MLP），在保留EEG空间信息的同时限制乘法深度；结合查询块坐标打包（QPCP）与保留通道的BSGS评估（LP-BSGS）减少密文运算。</h4>
-<h4><strong>实验结果：</strong>在HGD和BCICIV-2a上取得高认证准确率；同态计算在CPU上耗时1–2秒、GPU上约14毫秒；相较EER（IMWUT 2025）基线平均加速超过18倍，支持实用的隐私保护脑纹认证。</h4>
-<hr style="border: 0; height: 1px; background-color: #eee; margin: 20px 0;">
-<h2><strong>EviCraft: Can Minecraft Agents Find What They Cannot See?（EviCraft：Minecraft智能体能否找到它们看不见的东西？）</strong></h2>
+<div id="news-summary-container" style="max-width: 800px; margin: 0 auto; padding: 20px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;"><h2><strong>Bathys: Advancing Deep Search Agents（推进深度搜索智能体）</strong></h2>
 
-<h4>论文指出，在Minecraft这一具身智能体常用测试环境中，<strong>mineBlock</strong>等语义工具会直接从模拟器已加载的世界状态中选择目标，却不进行可见性测试。因此，智能体从未见过的埋藏矿石也可能只需一次工具调用即可获取，而现有分数无法判断智能体是否真正进行了搜索。</h4>
+<h4>深度搜索是智能体应对复杂、开放式任务的关键能力：解决此类问题需要迭代收集信息、重构查询并基于证据进行验证，而非依赖单次检索。</h4>
 
-<h4>作者将这一缺失要求形式化为<strong>证据闭包（evidence closure）</strong>：智能体系统的每一个决策，包括工具内部的决策，都只能通过智能体掌握证据的事实来依赖世界状态。EviCraft是一个运行时与基准，在智能体之下强制实现证据闭包，并将“准入规则”设为实验变量：<strong>感知基础模式（G）</strong>只允许视线内或由智能体自身动作返回的信息；<strong>加载状态模式（L）</strong>复现标准工具栈，同时保持智能体、工具和世界固定。</h4>
+<h4>本文提出 Bathys 9B 和 Bathys 27B 深度搜索智能体，其训练框架涵盖可验证问题合成、后训练，以及在上下文压缩条件下开展的在线强化学习（RL）。</h4>
 
-<h4>在Survival任务中，准入规则的影响超过最强智能体之间的差距：在G模式下，三个中型智能体有32%—40%的运行到达钻石；在L模式下则为76%—94%；且G模式下最强智能体的得分低于L模式下上述任一智能体。进一步实验表明，仅移除视线测试即可弥补93%—96%的分数差距；仅在工具内部加载状态可恢复70%—98%的差距，说明对观测和查询施加保护仍会留下大部分泄漏。在开放式获取任务中，L模式带来的增益主要集中在依赖埋藏资源或怪物的物品上。</h4>
+<h4>高质量数据构建兼顾搜索深度与可靠性：每条线索均被重构为需要独立检索的间接引用；保留的证据链则用于验证多条线索能否共同确定唯一答案。</h4>
 
-<h4>核心观点是：若缺乏证据闭包，智能体可能借助工具直接访问“不可见”的世界状态，从而高估其搜索与探索能力；EviCraft通过将感知约束作为实验变量，揭示了标准工具栈中的信息泄漏及其对评测结果的影响。代码与基准见：https://github.com/AllenReder/EviCraft</h4>
+<h4>基于精选轨迹构建了包含监督微调（SFT）、Kahneman-Tversky 优化（KTO）和压缩管理式组序列策略优化（CM-GSPO）的训练流程：SFT 为长程工具使用和查询重构奠定稳定基础；KTO 利用轨迹上的二元反馈，提升基于证据选择答案的能力；CM-GSPO 在记录的 rollout 上下文上，以长度归一化的似然比优化执行子轨迹，并重新加权子轨迹优势，以纠正独立平均子轨迹损失所引入的额外权重偏差。</h4>
+
+<h4>在采用轨迹自验证与条件重试的评测协议下，Bathys 9B 和 Bathys 27B 在 BrowseComp 上分别达到 66.51% 和 80.49% 的性能。</h4>
 <hr style="border: 0; height: 1px; background-color: #eee; margin: 20px 0;">
-<h2><strong>Learning Neurovascular Codes for EEG-to-fMRI Synthesis（学习用于脑电图到功能磁共振成像合成的神经血管编码）</strong></h2>
-<h4>本文提出 Neurovascular Codes 作为共享 EEG 表示，用于生成 fMRI。方法首先为每个 fMRI 信号训练独立的 EEG 编码器，从同一 EEG 窗口学习目标特异的时域与频谱特征；训练后冻结编码器，并将其拼接隐藏特征投影为共享神经血管码。</h4>
-<h4>以该共享码为条件，随机插值变换可将高斯噪声转换为 fMRI 信号向量，从而对同一 EEG 窗口采样不同响应。研究在 8 个公开同步 EEG-fMRI 数据集上评估，包括 4 个静息态和 4 个任务态数据集，共 61,646 个 volume-level 配对。</h4>
-<h4>在受试者内和留出受试者评估中，模型平均 Pearson 相关较最强编码器基线分别提升 19.1% 和 19.8%，较最强生成器基线分别提升 18.8% 和 47.9%。此外，使用真实 fMRI 训练的受试者识别分类器评估生成信号，本方法在评估生成器中取得最高平均准确率。作者希望该工作为跨模态脑建模带来新机会。</h4>
+<h2><strong>PinGround: Pinning Queries to Points for Parallel Grounding in Vision-Language Models（PinGround：将查询锚定到点以实现视觉语言模型中的并行定位）</strong></h2>
+
+<h4>视觉语言模型（VLM）可通过文本接口定位开放词汇物体、复杂指代表达、文本行和布局区域。然而，现有方法通常将预测边界框逐个写入同一序列，忽略了同一查询对应的多个实例本质上是无序集合、各实例之间不存在顺序依赖，导致解码步数随实例数量增长，在密集场景中计算成本尤其高昂。直接并行解码又会使各生成流无法相互协调，从而产生重复实例或遗漏实例。</h4>
+
+<h4>为此，论文提出 PinGround：在每个查询中写入一个点作为空间锚点，要求模型从局部半径内选出与该锚点距离最近的匹配实例，若不存在则输出“None”。由于带锚点的查询彼此独立，模型可将其作为共享图像与查询内容的前缀树叶节点进行并行解码，并采用相同的树结构进行训练。方法还通过由粗到细的锚点仅细化已检测实例所在区域，利用重复抑制机制确保每个实例仅保留一个边界框，并采用集合级强化学习直接优化集合 F1 分数。整个过程仅需调整提示词和注意力掩码，无需改变模型架构。</h4>
+
+<h4>在三种不同 VLM 和涵盖目标检测、OCR、版面分析及指代定位的 12 个基准上的实验表明，PinGround 的 F1 分数最多仅比使用相同数据训练的顺序解码低 5.5；其推理加速比随实例密度提升，在密集场景中最高达到 21.9 倍。</h4>
 <hr style="border: 0; height: 1px; background-color: #eee; margin: 20px 0;">
-<h2><strong>sudo L7: Can Coding Agents Act Like Staff Engineers?（sudo L7：编码智能体能否像资深工程师那样行动？）</strong></h2>
-<h4 style="font-weight: normal;">论文提出 sudo L7 基准，包含 60 个由资深工程师编写的软件工程任务，多来自私有生产代码库，并围绕前沿模型的失败点设计。每个任务将现实但规格不完整的请求，与隐藏的专家撰写的原子评分标准配对，共 1,287 条标准，覆盖从功能正确性到如实报告等八个行为维度。</h4>
-<h4 style="font-weight: normal;">评估采用智能体评分器：读取智能体对话记录，检查并运行其代码，并将测试输出作为证据。一次尝试只有满足最高两个严重级别的全部标准才算通过；而这些门槛标准中超过一半检验的并非功能正确性。</h4>
-<h4 style="font-weight: normal;">截至 2026 年 11 月公开排行榜，19 个模型分别在开发者 harness 或 OpenCode 中运行，每任务三次尝试：Claude Fable 5.2 通过 52.2%，Claude Sonnet 5.5 通过 50.6%，Claude Opus 5.5 通过 46.1%；GPT-6.1 Sol、Claude Fable 5.1 和 GPT-6 Astra 通过 31%–34%，其余 13 个模型最高仅 18.9%。</h4>
-<h4 style="font-weight: normal;">人类标签研究中，三个候选模型评分器与软件工程师在 85%–86% 的标准判定上一致，约等于两名工程师之间的一致率。案例表明，一个缺乏依据的声明即可让原本较强的尝试失败，并体现工程判断的两面：标记隐藏风险与避免不必要工作。</h4>
+<h2><strong>Auditing Identity and Timing Signals in Operational Logs（审计操作日志中的身份与时间信号）</strong></h2>
+
+<h4><strong>背景与方法：</strong>从操作日志预测事件的模型（如根据ICU记录预测脓毒症、根据硬盘日志预测故障）可能并未真正学习事件规律，而是利用了记录来自哪位患者或哪个硬盘、记录产生于何时等身份与时间信息，从而获得虚高评分。本文提出两类简单审计，在训练事件预测模型之前量化数据中的此类信息，并将其应用于六个领域的七个公开数据集。身份审计判断两条记录是否来自同一单元；时间审计判断同一单元的两条记录孰早孰晚。在相应零假设下，两者的期望AUC均为0.5。</h4>
+
+<h4><strong>身份泄漏与预处理的影响：</strong>在ICU数据中，身份审计揭示了一个常见预处理步骤的问题：将最近一次测量值前向填充，会使身份AUC从0.916升至0.993。在12小时脓毒症预测任务中，若将同一患者的不同时段分别划入训练集和测试集，前向填充使模型的表面AUC比使用原始测量值时提高0.163；而在按患者完全隔离训练集与测试集时，这一提升仅为0.046。以死亡率为结局的第二个ICU数据集也出现了相同的患者重叠夸大效应。</h4>
+
+<h4><strong>时间信号的预测能力：</strong>在具有完整随访的时间顺序对照实验中，训练集仅使用患者早期已结束的观察时段，平均重叠差距并未呈正值。时间本身是极强的预测因素：仅使用住院时长和测量次数、不包含任何临床取值，在留出患者上的AUC便达到0.761；加入原始临床值后，AUC仅再提高0.018，表明模型的大部分预测能力可能来自时间与记录模式，而非临床信息。</h4>
+
+<h4><strong>跨领域发现与结论：</strong>在ICU之外，95%的硬盘和75%的贷款记录同时分布在日历分界点两侧，按日历切分数据时仍存在重叠差距。审计结果能够指出应重点检查的特征和预处理选择，而这些信息对评估结果的实际影响最终取决于评估协议是否允许患者或时间重叠。作者公开了审计代码、可对任何包含单元列和时间列的表格运行审计的通用库，以及相应的使用指南。</h4>
 <hr style="border: 0; height: 1px; background-color: #eee; margin: 20px 0;">
-<h2><strong>Knowledge-Base Gradient Descent: Self-Structuring Learning through Question Answering（知识库梯度下降：通过问答实现自结构化学习）</strong></h2>
-<h4>论文关注面向大语言模型应用的知识库构建问题：知识库结构决定应用如何检索并连接回答问题所需信息。作者提出“自结构化学习”设定，以问题与期望答案指导构建持久知识库，其可编辑结构可为图模式或关联知识文档的组织方式。为此提出“知识库梯度下降”方法：诊断期望答案与当前知识库回答间的差异，每轮提出结构编辑、重建知识库，并在学习损失下降时采纳该编辑；保留结构在同源其他问题上评估。通过对候选编辑随机化，将编辑带来的损失变化表示为选择该编辑概率的导数，并将相互影响的联合编辑作为单一候选整体评估。Schema Descent 将该方法实例化于图模式。实验表明，在由研究论文合集构成的大型文档上，更新后的知识卡片与图模式在留出生成问题上平均 Answer F1 高于初始结构，且每篇文档的图模式均有提升；在人类问题上，图模式平均 F1 上升而知识卡片下降，说明更新后的结构更服务于其学习所依据的问题类型。</h4>
+<h2><strong>OmniEVIE: Evidence-Vector-Informed Embedding for Multi-modal Retrieval（证据向量引导的多模态检索嵌入）</strong></h2>
+
+<h4><strong>研究背景与挑战：</strong>多模态检索需要同时匹配密集页面、细粒度实体、有序视频以及智能体的工具与记忆。现有单向量嵌入容易丢失局部证据，交叉编码器（cross-encoder）必须在线重读每一个召回条目，而未压缩的后交互（late interaction）表示规模过大，难以实际部署。</h4>
+
+<h4><strong>方法：</strong>本文提出 OmniEVIE——一个 4.5B 参数的多向量嵌入模型，统一覆盖文本、图像、可视化文档、视频与工具，并配备单一压缩索引与三阶段检索器。每条记录最多存储 128 个维度为 64 的 int8 向量（9,472 字节，即每百万条约 8.82 GiB），包含均值向量、1-bit 符号与 int8 多向量，分别用于粗排、中排与精排，同时可将命中结果精确定位到具体页面区域或视频时间片段。</h4>
+
+<h4><strong>协同设计：</strong>训练、模型合并、索引与检索被联合优化：所有任务共享统一检索格式；三等级证据校验（three-grade evidence check）用于剔除假负例；动态采样依据基线与教师模型之间的差距进行；训练阶段使用 ST-HAC 压缩候选，使其与线上索引保持一致；分阶段模型与专家模型按参数块（parameter block）进行合并；显著性门控（saliency gate）与噪声下限（noise floor）用于精化查询打分。</h4>
+
+<h4><strong>实验结果：</strong>在公开数据集上训练后，OmniEVIE 在 MMEB-V3（190 项任务）上取得 <strong>60.68</strong>（完整 d=2048 序列）与 <strong>60.06</strong>（K128 × d64 int8 索引）得分，在 MMEB-V2（78 项任务）上为 <strong>77.96</strong>，在 ViDoRe V3（48 项任务）上为 <strong>62.96</strong>。</h4>
+
+<h4><strong>检索效率：</strong>在 100 万与 500 万条记录规模下，单线程查询延迟分别为 <strong>54.2 ms</strong> 与 <strong>120.2 ms</strong>；相比精确的 4096 维单向量检索快 <strong>11.1 倍与 25.3 倍</strong>，相比完整 int8 MaxSim 快 <strong>236 倍与 532 倍</strong>。</h4>
+
+<h4><strong>视频检索效果：</strong>模型直接由视频帧编码，无需额外解析模型：在 QVHighlights（1,083 条查询）上，峰值落在标注片段内的查询占 <strong>78.0%</strong>；返回片段（约为视频长度的 18%）与标注区间的相交率达 <strong>94.3%</strong>，而随机基线仅为 44.9%。</h4>
+
+<h4><strong>开源资源：</strong>模型权重与代码已公开：<a href="https://huggingface.co/tencent/OmniEVIE-4B">https://huggingface.co/tencent/OmniEVIE-4B</a>；<a href="https://github.com/Tencent/OmniEVIE">https://github.com/Tencent/OmniEVIE</a>。</h4>
 <hr style="border: 0; height: 1px; background-color: #eee; margin: 20px 0;">
-<h2><strong>Monte Carlo Tree Search for Classifier Chains（用于分类器链的蒙特卡洛树搜索）</strong></h2>
-<h4>该论文关注多标签分类中精确匹配评估的问题：预测标签集合需与真实标签集合完全一致，这在医学等领域尤为重要，同时还需要置信度估计。</h4>
-<h4>精确匹配依赖对标签间联合概率的估计，即以每个输入实例为条件的标签依赖建模。概率分类器链可提供此类推理，但现有方法要么难以扩展到大量标签，要么通过边缘分布近似联合分布，从而损害精确匹配下的不确定性估计。</h4>
-<h4>为此，作者提出TSCC，利用蒙特卡洛树搜索增强分类器链推理，在标签空间探索与有希望的标签集合预测探索之间实现高效平衡。</h4>
-<h4>结果表明，该方法在预测性能和计算性能方面均具有良好前景。</h4>
+<h2><strong>AXE: AlpaSim E2E Closed Loop Challenge Technical Report（AXE：AlpaSim 端到端闭环挑战技术报告）</strong></h2>
+<h4><strong>本报告提出了一套面向 Physical AI AV Track 的端到端（E2E）自动驾驶模型完整开发流程，涵盖数据整理、高清地图自动标注、数据驱动的模仿学习以及基于仿真器的强化学习。为保障闭环场景下的安全性，方法引入了一种基于候选轨迹筛选的端到端规划方案，利用目标检测与 BEV 分割结果过滤掉可能导致碰撞或驶离可行驶区域的候选轨迹。模型在 NVIDIA NuRec 与 NVIDIA PAI-AV 数据集上训练，对固定词表中的候选轨迹进行评分，评估维度包括碰撞风险、可行驶区域合规性以及从仿真 rollout 中学习到的行驶进度，最终选取通过安全过滤器的最优轨迹。该设计表明，将端到端规划与基于感知的轨迹筛选相结合，可有效提升闭环自动驾驶的安全性与可靠性。</strong></h4>
 <hr style="border: 0; height: 1px; background-color: #eee; margin: 20px 0;">
-<h2><strong>AI-Assisted Auto-formalization for Trustworthy Scientific Computing: Case Studies and Lessons Learned（面向可信科学计算的AI辅助自动形式化：案例研究与经验教训）</strong></h2>
-<h4><strong>研究背景：</strong>智能体AI工具近期在数学推理中取得进展，通用编码智能体（如Claude Code、Codex）和专用数学智能体（如Aristotle）已被用于形式化费马大定理、Erdős问题及多个IMO级数学问题。但现有工作多集中于纯数学领域，因为其定理陈述相对自包含、数学表示固定，且已有形式化库支持较强。</h4>
-<h4><strong>核心问题：</strong>应用数学面临额外挑战：源材料往往描述计算过程或建模变换，而非声明式定理。本文系统研究科学计算（SC）中的AI辅助自动形式化；科学计算是应用数学的重要领域，对美国能源部应用至关重要。</h4>
-<h4><strong>方法与评估：</strong>通过覆盖科学计算软件栈中不同层级抽象层的案例研究，评估AI智能体能否完成数值证明，并分析其在软件栈各层中何处失败、为何失败。</h4>
-<h4><strong>主要贡献：</strong>提出跨层失败模式分类体系，并分析每一层恢复数学严谨性所需的专家反馈形式；据此总结可复用的证明模式工作流，以及在使用AI智能体时保持数学严谨性的实践指导。</h4>
-<h4><strong>结论：</strong>研究结果刻画了AI辅助形式化在可信科学计算中的实际价值与当前局限。</h4>
+<h2><strong>AnyCam: Anything Can Represent Camera for Video Generation（万物皆可表征相机：用于视频生成）</strong></h2>
+<h4>相机控制视频生成需要沿目标相机轨迹重新渲染视频，但要让相机围绕物体移动——即改变以物体为中心场景视角最自然的方式——仍然十分困难。现有方法主要面临两类局限：一是依赖相机参数作为条件，而在单目视频中相机参数存在尺度歧义；二是依赖扭曲点云或深度等显式几何条件，在视角变化较大时容易失效。</h4>
+<h4>为解决上述问题，本文提出 AnyCam，一种以场景中的锚点物体来表征相机的方法：先将该物体重建为三维，再沿目标轨迹对其 进行渲染，从而生成一种相对于物体易于指定、具备尺度感知性与视角完备性的相机信号。随后，视频扩散模型将源视频的内容与动态迁移至新视角。其 H-Concat 布局在时间维度上对齐源帧与目标帧，使模型可进一步蒸馏为 AnyCam-AR——一种支持流式、少步生成的视频生成器，可实现实时相机控制。</h4>
+<h4>AnyCam 与 AnyCam-AR 均使用配对视频进行训练，数据来自多相机视频及静态场景采集，并提供像素对齐的锚点渲染结果。在多种数据集与轨迹上的实验表明，AnyCam 在相机控制精度与视觉质量方面均优于现有相机控制视频生成方法和三维重建方法。</h4>
 <hr style="border: 0; height: 1px; background-color: #eee; margin: 20px 0;">
-<h2><strong>Auxiliary Clues Aware's Geometry Problem Solving（辅助线索感知的几何问题求解）</strong></h2>
-<h4>几何问题求解（GPS）是检验多模态大语言模型复杂推理能力的重要任务，尤其当解题需要输入图中未给出的辅助构造时。现有显式画图方法存在图像生成质量不稳定和级联错误，而隐式注意力机制主要关注可见元素，难以支持需要额外几何构造的推理。</h4>
-<h4>为解决上述问题，论文提出 AuxCA（Auxiliary-Clues-Aware GRPO）强化学习框架，使模型学习可迁移的辅助构造策略，并在推理时无需显式生成图。该方法引入辅助线索依赖（ACD）量化辅助视觉线索对 token 生成的影响，并通过细粒度优势加权融入 GRPO；同时加入辅助激励奖励，鼓励模型在正确解中有效利用辅助几何线索。</h4>
-<h4>实验表明，AuxCA-8B 优于显式绘图基线 Bagel-Canvas，在依赖辅助构造的平面几何问题上与领先专有模型性能具有竞争力；在解析几何、立体几何及外部基准上的提升进一步说明所学策略可迁移至训练域之外。</h4>
+<h2><strong>Spec<sup>2</sup>R: Recovering Emergent Properties in Supervised Vision Transformers（Spec<sup>2</sup>R：恢复监督式视觉Transformer中的涌现特性）</strong></h2>
+
+<h4><strong>研究背景：</strong>视觉Transformer（ViT）在各类计算机视觉任务中表现出色，但其学习到的表征质量高度依赖训练范式。自监督ViT通常具备对象对齐的图块表示（patch representations）、清晰的注意力图等涌现特性，而监督式ViT即使使用较强的数据增强，也往往缺乏这些特性。研究这一差异的来源，有助于解释并控制模型内部的对象级结构。</h4>
+
+<h4><strong>关键发现：</strong>通过对监督式与自监督模型进行频谱分析，研究发现二者的关键区别在于：监督式ViT中的MLP层会向图块表示中引入高频扰动，破坏其空间组织结构，从而抑制对象级涌现特性的形成。</h4>
+
+<h4><strong>核心方法：</strong>提出轻量级的频谱正则化方法Spec<sup>2</sup>R。该方法仅对预训练监督式ViT的MLP层进行微调，通过约束频谱中的异常高频成分来修复图块表示的空间结构。</h4>
+
+<h4><strong>实验结果与意义：</strong>Spec<sup>2</sup>R成功恢复了监督式ViT中的对象对齐图块表示与注意力图，同时提升了模型的对抗鲁棒性，并保持了具有竞争力的分类准确率。结果表明，频谱层面的针对性干预能够有效恢复并控制监督式ViT中缺失的对象级结构。</h4>
 <hr style="border: 0; height: 1px; background-color: #eee; margin: 20px 0;">
-<h2><strong>Beyond Static Semantics: Instance-Adaptive Vision-Language Alignment for Building Damage Assessment（超越静态语义：面向建筑损伤评估的实例自适应视觉-语言对齐）</strong></h2>
-<h4>针对双时相遥感影像的实例级建筑损伤评估（IBDA），同一损伤等级在不同建筑上可能呈现多样视觉表现。自然语言能够显式描述物理损伤，为离散类别标签提供互补语义线索；但现有视觉-语言方法尚未充分解决损伤语义如何适应局部双时相证据，并作为实例特定参考用于严重程度判别。为此，作者提出LAMIA-IBDA统一视觉-语言框架，逐步将共享损伤语义锚定到局部观测和个体建筑：自适应文本-视觉对齐（ATVA）在可靠性感知注意力监督下，联合上下文化多种损伤描述与双时相视觉特征，实现证据自适应语义交互；动态实例-原型锚定（DIPG）进一步将上下文语义与个体建筑区域关联，构建实例自适应原型以进行细粒度损伤分类；实例级描述偏好还监督融合阶段注意力，将语义适应与实例判别相连接。在xBD和BRIGHT上的大量实验表明，该方法在光学-光学与光学-SAR设置下均达到最先进性能。源代码已公开：https://github.com/Cutensil/LAMIA-IBDA。</h4>
+<h2><strong>Quantizing Diffusion LLMs under Parallel Decoding: Commitment Risk and the Parallelism Tax（并行解码下扩散式大语言模型的量化：提交风险与并行性税负）</strong></h2>
+
+<h4><strong>研究背景：</strong>扩散式大语言模型（dLLMs）的加速解码器会缓存上下文，并在一次前向计算中提交所有置信度超过阈值的掩码位置。然而，现有的后训练量化研究通常在无缓存的固定步数采样器上进行校准和评估，与实际部署的解码方式存在偏差。本文聚焦 W4A4（4 位权重与 4 位激活）量化在部署解码器下的表现。</h4>
+
+<h4><strong>核心发现：</strong>解码器决定了量化损害准确性的位置及其代价。当没有任何位置达到置信度阈值时，系统会进行“强制提交”；这类提交虽然数量较少，却造成了大部分不可逆错误和量化引起的预测翻转，表明提交风险是量化失效的关键因素。此外，量化还会带来“并行性税负”：量化压缩了最高两个 logit 之间的差距，使更多位置低于阈值，从而需要额外的前向传播才能完成一次响应，而模型的预测结果本身基本未变。</h4>
+
+<h4><strong>方法：</strong>本文提出 DECAL。首先，依据在部署解码器上测得的提交风险先验，对逐层校准进行重新加权；其次，引入保持 argmax 不变的提交温度，以抵消并行性税负并恢复并行效率。</h4>
+
+<h4><strong>实验结果：</strong>在 LLaDA 和 Dream 上，DECAL 在各类 W4A4 方法中取得了最佳平均准确率；与最接近的现有校准方法相比，其运行间方差更低，稳定性更好。</h4>
 <hr style="border: 0; height: 1px; background-color: #eee; margin: 20px 0;">
-<h2><strong>G0.7: Scaling Up a Fast World Action Model with Long Context（扩展具备长上下文的快速世界动作模型）</strong></h2>
-<h4>世界动作模型（WAMs）通过联合预测未来相机帧与动作，将预训练视频生成器适配到机器人控制中，并把视频中学到的物理先验迁移到操作策略。但若每个动作前都生成未来帧，测试时推理过慢，难以闭环控制；同时现有策略多受限于较短观测历史。</h4>
-<h4>G0.7 基于 Fast-WAM 的思想：视频预测在训练中塑造策略表征，部署时可跳过未来帧合成。该模型沿两个方向扩展：上下文窗口从单次观测扩展到最长 5 分钟历史；预训练规模扩展到大规模机器人遥操作与人类自我中心（ego）视频语料。</h4>
-<h4>在公开仿真套件和真实机器人部署中，直接动作解码（Fast 模式）与同一检查点的“先想象再行动”（IDM）推理效果相当，但在单张 RTX 5090 上每 16 步动作块仅需 60 ms，比 IDM 快 7.6 倍，并支持无暂停实时分块。性能随预训练数据稳定提升，人类 ego 视频对分布外泛化提升最大。</h4>
-<h4>结果包括：五个仿真基准套件平均得分 70.8；Galaxea R1 Pro 与 R1 Lite 零样本抓放成功率分别为 48% 和 54%；视频条件上下文学习任务中分布内成功率 96.7%、分布外 93.3%；七项真实世界后训练任务平均任务进度 86.9%，涵盖数分钟折盒、饮品制作和产品装袋。项目页：https://www.galaxea-ai.com/model-g07.html</h4>
+<h2><strong>StreamCoach: Proactive Sports Coaching via Continuous Visual Reasoning（StreamCoach：通过连续视觉推理实现主动式运动指导）</strong></h2>
+
+<h4><strong>研究背景与挑战：</strong>健身与运动训练中的及时动作质量评估（AQA），有助于学习者在动作执行过程中发现并纠正技术错误。然而，多数AQA方法仅评估已完成的表演，无法及时提供反馈；现有流式方法虽然降低了延迟，却受推理能力不足的限制，难以充分利用细微动作线索和运动专项知识。此外，其碎片化反馈通常一次只关注一个身体部位，忽略了其他部位的动作细节以及动作阶段之间的转换。</h4>
+
+<h4><strong>核心方法：</strong>论文提出StreamCoach，一种基于OnCueCoaching范式的流式AQA框架，将连续思维链（CoT）推理与主动式、证据门控的指导相结合。其中，<strong>技术感知推理（Technique-Aware Reasoning）</strong>依据运动专项标准追踪身体各部位的动作及动作阶段转换；<strong>整体式指导（Holistic Coaching）</strong>则整合持续积累的证据，及时给出兼顾优势与技术错误的全面反馈。</h4>
+
+<h4><strong>数据集构建：</strong>为支持模型训练与基准评测，研究团队从Ego-Exo4D中选取1,213段运动视频序列，通过大语言模型辅助重标注并对部分标注内容进行人工审核，构建EE4D-Stream数据集。该数据集将密集的CoT标注与证据门控的语音内容配对，为流式动作评估与指导提供了统一的数据基础。</h4>
+
+<h4><strong>模型训练：</strong>基于EE4D-Stream，研究团队采用<strong>时序—语义对齐强化学习（Temporal-Semantic Alignment Reinforcement Learning）</strong>训练StreamCoach，联合优化反馈时机与反馈内容，使模型能够在恰当时间给出准确且有依据的指导。</h4>
+
+<h4><strong>实验结果：</strong>在EE4D-Stream上，StreamCoach与11个离线及流式基线进行对比，其中包括3个专有模型。实验表明，StreamCoach在干预时机、动作评估和指导质量三个维度均取得当前最优表现，并超越了GPT-6.1 Sol和Claude Opus 5.5。</h4>
 <hr style="border: 0; height: 1px; background-color: #eee; margin: 20px 0;">
-<h2><strong>CypherMAS: Benchmarking Routing Reliability in LLM-Based Multi-Agent Systems（CypherMAS：评测基于大语言模型的多智能体系统路由可靠性）</strong></h2>
-<h4>现有基于大语言模型的多智能体系统评估通常将通信与开放域任务耦合，难以区分失败源自推理错误、工具使用不当、消息丢失还是请求遗忘；也缺少对通信执行过程的隔离评估，以及相对已知最优路径的路由冗余测量。</h4>
-<h4>论文提出 CypherMAS 合成基准，在固定多智能体图结构中隔离通信与路由问题。智能体在链、星、二分或环图中将加密消息路由给持有匹配解码器的远程节点；由于最优路径已知，可测量冗余 LLM 调用并追踪路由失败。</h4>
-<h4>实验覆盖 4B 至 753B 的 11 个开放权重模型，发现：小模型在路由与工具使用上失败；27B 以上稠密模型性能随图直径增加而退化；成功运行所需的 LLM 调用次数超过最低调用次数。</h4>
-<h4>核心结论是：通信可靠性是基于大语言模型的多智能体系统的一个独立扩展瓶颈，CypherMAS 为复杂多智能体系统提供了可控的诊断基准。源码见：https://github.com/Andoree/CypherMAS。</h4>
+<h2><strong>CSC-Mamba: Bridging multimodal convolutional sparse coding and state space models for multi-contrast MRI super-resolution（CSC-Mamba：桥接多模态卷积稀疏编码与状态空间模型的多对比度 MRI 超分辨率）</strong></h2>
+
+<h4>多对比度 MRI 超分辨率旨在利用易获取的参考对比度图像，引导模型从低分辨率输入重建高分辨率目标模态，从而加速临床成像流程。现有纯数据驱动方法虽具备强大的表征能力，但通常依赖朴素拼接或黑盒交叉注意力等启发式融合机制，缺乏理论依据；模型驱动的深度展开网络虽能借助显式先验实现更规范的跨对比度融合，但展开步骤主要依赖浅层卷积，难以捕获全局上下文。</h4>
+
+<h4>为解决上述问题，本文提出 CSC-Mamba，将深度展开的多模态卷积稀疏编码与 Vision Mamba 状态空间骨干网络统一起来。模型通过展开式稀疏编码从引导模态中提取共有结构先验，并利用 Mamba 对各对比度的特定表征进行全局细化，从而兼顾可解释的模型引导融合与长距离空间依赖建模。</h4>
+
+<h4>在 IXI 数据集上的实验表明，CSC-Mamba 在重建质量方面优于当前最先进的方法，PSNR 最高提升 0.62 dB，同时保持了较高的计算效率。</h4>
 <hr style="border: 0; height: 1px; background-color: #eee; margin: 20px 0;">
-<h2><b>Next-Manip: On-Demand Agent-Policy Collaboration for Robotic Manipulation（按需智能体-策略协作的机器人操作）</b></h2>
-<h4>通用机器人操作需要任务推理、失败恢复与精确控制，但有限的操作数据使单一策略难以同时具备这些能力。多模态智能体擅长任务推理与恢复，却缺乏可靠的细粒度控制且推理成本高；学习策略能高效执行细粒度动作，但难以泛化到已学技能之外。二者能力互补，但结合时需随任务需求变化反复决定由谁执行。为此，论文提出 Next-Manip——一种按需智能体-策略协作框架，将执行器分配与昂贵的智能体推理解耦。该框架引入 Agent Invocation Controller（AIC），通过轻量级分类器根据当前执行需求，在策略与智能体之间分配控制权；同时提出 Task Dynamics Context（TDC），将上下文示例中有信息量的操作变化封装为紧凑任务参考，以支持智能体推理和执行器分配。在两个仿真基准和真实世界实验中，Next-Manip 达到最先进性能，并降低了智能体推理成本。</h4>
+<h2><strong>SplatSeg3D: Efficient Zero-Shot 3D Segmentation via Point Cloud Surfelization and Splatting（SplatSeg3D：通过点云面元化与泼溅实现高效零样本三维分割）</strong></h2>
+
+<h4><strong>研究背景与挑战：</strong>现有开放词汇三维分割方法通常依赖与三维点云同步采集并完成配准的图像，再利用二维基础模型提取语义信息。然而，这类图像在许多实际场景中并不可用；而直接在三维点云上进行分割又需要语义类别监督，难以实现零样本部署。</h4>
+
+<h4><strong>核心方法：</strong>本文提出 <strong>SplatSeg3D</strong>，能够仅凭带颜色的裸点云完成开放词汇分割，<strong>无需配套图像、相机位姿、类别监督或实例掩码提议</strong>。该方法首先对输入点云进行面元化（surfelization），获得具有方向信息的二维高斯表示；随后通过高斯泼溅（splatting）渲染场景视图，并采用视图选择策略，在尽可能少地渲染视图的同时最大化场景覆盖范围。</h4>
+
+<h4><strong>语义融合：</strong>在渲染视图上应用文本提示驱动的分割，为每个三维点收集多视角语义线索，并将这些线索融合，最终生成场景的三维分割结果。这一流程将二维基础模型的语义理解能力有效引入三维空间，同时保留点云自身的几何信息。</h4>
+
+<h4><strong>实验结果与结论：</strong>作者在 <strong>ScanNet、ScanNet++、Replica 和 S3DIS</strong> 四个标准基准上评估了语义分割与新类别实例分割性能。结果表明，SplatSeg3D 不仅达到或优于当前最先进方法的精度，还在运行时间和计算开销方面展现出良好的效率。论文代码将公开发布。</h4>
 <hr style="border: 0; height: 1px; background-color: #eee; margin: 20px 0;">
-<h2><strong>What Does Skill Lift Actually Measure? A Source-Code-Level Audit and Noise-Aware Reanalysis of SkillsBench（技能提升究竟衡量了什么？对SkillsBench的源代码级审计与噪声感知再分析）</strong></h2>
-<h4>该研究质疑SkillsBench中“技能提升”指标的可信性：虽然人类策划的技能平均可使通过率提高约16.6个百分点，但部分任务反而下降，后续研究据此对技能进行门控或剔除。</h4>
-<h4>作者在源代码层面审计该基准，并分析7,554次公开试验，构建1,421个配对的“配置—任务”单元。审计发现两个经控制验证的评分器依赖案例和一个操作定义缺口；这三项任务平均提升达74.6个百分点，而全数据集总体平均提升为18.7个百分点。</h4>
-<h4>审计还发现四项任务包含占位技能目录，且某执行框架在多数运行中额外加入48个内置技能，构成潜在混杂因素。</h4>
-<h4>经多重检验校正的汇总再分析中，没有任何任务级下降达到统计显著。由于每个单元每种条件最多只有三次运行，观察到的负差异极易受运行采样噪声影响；从算术上看，58%的单元本就不可能显示下降。因此，负向单元的原始数量不能证明技能会造成损害。</h4>
-<h4>基于无技能分数的门控策略在日志中似乎提升2—3个百分点，但在打乱条件标签以消除技能效应后仍提升4—7个百分点；在未用于拟合和决策的留出运行上，没有统计显著提升。这表明该门控策略的“提升”可能并非真实技能效应。</h4>
-<h4>作者已公开发布审计账本和分析脚本。</h4>
+<h2 style="font-weight: bold;">Scoring What Matters: Exact Feedback Reduction for Language Model Comparison（只评分真正重要的内容：语言模型比较中的精确反馈削减）</h2>
+
+<h4><strong>核心问题与方法：</strong>比较语言模型检查点需要准确估计性能差异，但传统评估流程会为大量最终对差异没有贡献的回复付费评分。为此，本文提出<strong>对比感知反馈获取方法（Contrast-Aware Feedback Acquisition，CAFA）</strong>。该方法与采样器无关，可在获取评分反馈之前，根据目标线性报告确定真正需要评分的项目；通过合并相同的评分输入并累加其报告系数，在普通缓存机制之外进一步减少查询，同时保持与完整评分完全一致的结果。</h4>
+
+<h4><strong>理论保证：</strong>在响应库固定、标量评分器不受额外限制的条件下，本文刻画了精确恢复样本均值所需的充要查询集合，并进一步扩展到同时联合恢复样本均值与普通样本协方差的场景，确保反馈削减不会牺牲统计结果的精确性。</h4>
+
+<h4><strong>主要实验结果：</strong>在受控更新实验中，按四次生成重复取平均，CAFA在缓存之后仍可为Qwen2.5-1.5B-Instruct和SmolLM2-1.7B-Instruct分别减少<strong>55.8%</strong>和<strong>90.1%</strong>的评分输入。在三条在线组相对策略优化（GRPO）轨迹中，结合CAFA的Independent Star采样在相同经验精度阈值（RMS MCSE ≤ 0.04）下，相比结合缓存的独立自回归采样，将记录的“生成＋反馈”总成本降低了<strong>46.1%–51.3%</strong>。这一成本结果来自固定预算网格上已完成运行的事后比较。</h4>
+
+<h4><strong>结论与实现：</strong>所有504个受评估的报告单元均能在数值精度内复现完整评分所得的均值与协方差，表明CAFA能够在不改变报告结果的前提下显著降低反馈开销。作者同时提供了模块化实现，可兼容已有响应库、带版本管理的缓存以及外部评分器。</h4>
 <hr style="border: 0; height: 1px; background-color: #eee; margin: 20px 0;">
-<h2><strong>Deneb-Vritra: Descriptions, Edges and Names Examined by Blocking Via Restoring Token Representations and Attention（通过阻断与恢复令牌表示及注意力来检验描述、边和名称）</strong></h2>
-<h4>研究使用421M参数的编码器Laya，在一次前向中回答文本问题：每个选项（名称加描述）配一个标记令牌，并在标记处读取分数。作者确认模型会在名称与描述冲突时跟随名称，并进一步定位该“名称捷径”在网络中的发生位置。</h4>
-<h4>在951个合成问题上，将名称移到另一选项的描述上，模型选择正确名称选项的比例为：发布检查点53%，微调v1为59%，名称随机化微调仅11%。在320项样本中，阻断标记到自身名称令牌的注意力（第14至17层，共28层）可将v1的捷径从67%降至16%（在两个未参与组件选择的模式上为19%），同时原始名称准确率保持90%；阻断标记到问题、其他选项或文本的边则无影响。</h4>
-<h4>没有单个注意力头起决定作用（最大效应为9个百分点）；恢复干净的标记状态可从第16层撤销名称交换。注意力质量按层而非按头跟随该窗口。在5个检查点上重复阻断，发现相似层；在名称随机化模型中，阻断描述边反而使捷径回升至56%至58%，说明名称读取仍存在但被投票压制。标记状态从第0层即可解码名称；单向探针擦除无效且弱于随机编辑。复制名称随机化同源模型的第0至13层或第14至27层到微调模型，分别恢复v1捷径削减的66%和65%（pair A为21%和45%）。12项可评分预注册预测中有9项失败。注意力头扫描覆盖5/5检查点；数据为合成且由LLM标注；仅涉及一种架构。</h4>
+<h2><strong>Wrist-Camera Video Diffusion as Generalizable Robot Policies（基于腕部摄像头视频扩散的可泛化机器人策略）</strong></h2>
+<h4><strong>研究目标：</strong>通用机器人操作策略应具备执行新任务、适应陌生场景以及跨机器人本体迁移技能的能力。为此，论文提出腕部视频策略（Wrist Video Policy，WVP）：一种通过视频预测学习操作过程，并通过几何估计恢复可执行运动的闭环操作框架。</h4>
+<h4><strong>核心表示：</strong>WVP以腕部摄像头轨迹表示机器人运动。由于机器人手眼变换关系固定，腕部摄像头位姿可直接转换为对应的末端执行器位姿，从而建立视频预测与机器人控制之间的几何联系。</h4>
+<h4><strong>模型架构：</strong>框架由两部分组成：视频生成器用于预测未来腕部视角；姿态估计器基于预训练的三维模型进行适配，用于从视频中恢复摄像头轨迹。通过“模型拼接”，生成器预测的潜变量被直接映射到姿态估计器的中间特征空间，无需解码为RGB图像。</h4>
+<h4><strong>泛化机制：</strong>该解耦设计使任务知识能够利用大规模人类与机器人视频数据持续扩展，同时让几何运动估计模块在不同任务和机器人本体之间复用。由此，姿态估计器无需进一步微调，即可迁移至Franka Panda、PiPER-X和Galaxea R1 Pro。</h4>
+<h4><strong>实验结果：</strong>在桌面和洗衣房等场景中，WVP可泛化至精准抓取、插入以及可变形物体处理等任务，并在零样本分布外评测中取得超过50%的成功率。</h4>
+<h4><strong>项目主页：</strong><a href="https://wrist-video-policy.github.io">https://wrist-video-policy.github.io</a></h4>
 <hr style="border: 0; height: 1px; background-color: #eee; margin: 20px 0;">
-<h2><strong>GeoVLDrive: Geometry-Grounded Vision-Language Reasoning for Autonomous Driving（GeoVLDrive：面向自动驾驶的几何接地视觉语言推理）</strong></h2>
-<h4>针对VLA规划器虽能继承预训练视觉语言模型的语义知识，但其推理很少基于3D场景结构及其时空演化的问题，论文提出GeoVLDrive——一个面向3D时空推理与规划的几何接地VLA框架。</h4>
-<h4>方法核心包括：利用3D基础模型的多层特征，通过门控交叉注意力增强视觉语言主干；采用结构化潜在思维链（CoT），将未来场景几何、关键智能体运动和元动作组织为有序且分别监督的潜在状态；由动作专家基于这些状态和多层场景特征生成轨迹候选，并利用场景接地的交互评分Token进行排序。</h4>
-<h4>论文还提出NAVSIM 3DQA，用于训练和评估度量化的3D空间与运动理解。实验显示，GeoVLDrive在NAVSIM v1取得91.8 PDMS，在NAVSIM v2取得90.9 EPDMS；在NAVSIM 3DQA上，几何接地主干总体得分89.2%，比微调的Qwen3-VL-2B基线高4.6个百分点；在LingoQA上，Lingo-Judge准确率为68.6%。</h4>
+<h2><strong>DocDUR-Net: Degradation-Aware Unified Document Image Restoration（退化感知的统一文档图像修复）</strong></h2>
+<h4>拍摄的文档图像常因不受控的成像条件而遭受多种退化，导致可读性下降、细小文字结构被遮蔽。传统的单退化修复方法需针对每种退化类型单独训练与部署，修复前必须先进行模型选择；统一修复模型虽能以单一网络共享处理多任务，但现有代表性方法仍依赖外部任务指定，限制了文档图像修复的自动化程度。为此，本文提出 <strong>DocDUR-Net</strong>——一种退化感知的统一修复网络，可直接从输入图像中获取修复引导信息。其核心包含两个模块：<strong>退化感知模块（Degradation Perception Module，DPM）</strong>，用于提取退化表征并预测退化权重；<strong>退化先验引导的自适应特征融合模块（Degradation Prior-guided Adaptive Feature Fusion，DP-AFF）</strong>，用于将可学习的退化先验与从输入图像中提取的退化特征相融合。融合得到的引导信息被注入共享的修复主干网络，从而在无需外部任务选择的情况下实现自适应修复；同时该模型也支持显式指定任务的手动模式。实验结果表明，在文档图像修复基准上，DocDUR-Net 在统一方法中取得了最佳平均 PSNR（29.405 dB）与 SSIM（0.960），并与单退化修复方法保持同等竞争力。</h4>
 <hr style="border: 0; height: 1px; background-color: #eee; margin: 20px 0;">
-<h2><strong>RePT: 3D Geometry Emerges from 2D Relational Pretraining（RePT：3D几何从2D关系预训练中涌现）</strong></h2>
-<h4>该研究关注物理几何如何在学习到的表征中组织，而非依赖显式预测3D几何量。作者提出RePT，通过跨视角2D点预测学习不同物理点之间的紧凑关系，探索在无3D预测目标时3D结构能否从2D观测的关系学习中涌现。</h4>
-<h4>关键结果是：学习到的关系空间形成几何组织，其幅度、角度和邻域反映真实3D位移。仅用16个场景拟合的单个线性读出，在39个留出场景上无需重拟合即可恢复位移长度和角度，Pearson相关系数分别为r=0.72和r=0.78。</h4>
-<h4>在ARKitScenes上训练的检查点在ScanNet++上仍保持较强几何组织，显示出泛化能力。控制比较表明，不同点之间的关系预测比匹配同一点的对应学习更能产生强几何组织；这种组织依赖加性关系和自适应场景上下文，而更高的点迁移精度本身并不必然带来更强组织。</h4>
-<h4>总体而言，结果表明3D几何不必作为显式预测目标，而可以涌现为学习2D观测关系的表征结构属性，说明关系预测是学习空间智能所需表征的一条补充路径。</h4>
+<h2><strong>Worth the Wait? How Response Time and Streaming Shape Judgments of Generative AI Answers and Chatbot Engagement（值得等待吗？响应时间与流式输出如何影响生成式AI答案的评价与聊天机器人互动）</strong></h2>
+
+<h4>基于大语言模型的生成式AI聊天机器人，其回答速度差异显著：推理模型会先“思考”再回复，而缓存技术可以立即返回已有答案。盲选偏好投票通常被视为用户对答案文本质量的判断，因此人们或许预期更快的回答更受欢迎。然而，“劳动幻觉”研究和文本逐字呈现的研究提出了相反的假设：即使内容完全相同，逐步展开的答案也比一次性展示的答案更容易获得认可。</h4>
+
+<h4>研究利用三种自然场景中的变化检验上述观点。首先，在法国政府聊天机器人竞技场Compar:IA中，针对重复提示随机提供两种回答：实时生成并流式输出，或一次性展示同一模型此前缓存的答案。在同一提示下，使用缓存重放使答案赢得决定性盲选的概率降低了25.8个百分点。相同的缓存文本在流式呈现时赢得57%的决定性投票，而在一次性重放时仅为29%；用户还更倾向于将重放版本评价为“不完整”“更肤浅”和“更不正确”。</h4>
+
+<h4>其次，在324,029次对话中，服务提供商的拥塞导致流式回答变慢。结果显示，回答变慢并未在盲选投票中带来任何可检测的净收益，但首次交互变慢会显著降低用户继续追问的可能性。</h4>
+
+<h4>再次，在4,378,514条来自日常ChatGPT使用的WildChat回复中，因服务拥塞而变慢的回答同样会降低用户继续对话的可能性。</h4>
+
+<h4>总体而言，答案的交付方式以与竞技场设计者预期相反的方向改变了盲选投票：流式呈现能提高同一答案的认可度。与此同时，等待会付出互动代价——当两个候选答案同样缓慢时，偏好对比无法反映用户追问意愿的下降。这些发现对AI服务如何设计缓存与流式输出、如何权衡延迟，以及偏好排行榜能否准确评价模型质量，均具有重要意义。</h4>
 <hr style="border: 0; height: 1px; background-color: #eee; margin: 20px 0;">
-<h2><strong>Rethinking Reasoning Effort Training in Large Language Models: On-Policy Distillation or Reinforcement Learning?（重新思考大语言模型中的推理努力训练：同策略蒸馏还是强化学习？）</strong></h2>
-<h4>本文系统比较强化学习（RL）与同策略蒸馏（OPD）在推理努力训练中的作用，核心发现是：压缩推理长度与分离不同努力层级由不同训练信号驱动。</h4>
-<h4>长度惩罚RL能可靠压缩单一策略，在AIME25上减少70%思考量且不损失准确率，但联合训练多个层级时会导致层级区分坍塌。</h4>
-<h4>多教师OPD能够分离层级：在33个基准上，低、中层级分别比高层级少用58%和43%的思考token，同时高层级较参考策略提升3.1分。</h4>
-<h4>差异根源在训练信号：序列级奖励无法区分层级特定行为与共享行为；OPD则在每个访问状态提供层级特定目标，包括停止决策。</h4>
-<h4>基于此，高层级上的单一token级KL锚点即可在一个RL阶段内学习分离层级；自然语言努力指令可使层级分离从训练初期出现，并在匹配思考长度下达到与多教师OPD竞争的策略表现。</h4>
-<h4>最后，密集目标建立的层级分离仅适用于训练中见过的状态，不能迁移到未见过的智能体任务；在这些任务中努力主要通过交互轮数体现，而序列级奖励诱导的压缩则可迁移。</h4></div>
+<article lang="zh-CN">
+  <h2><strong>Same Seed, Different Picture? Deciding Early at Low Resolution for Seed-Faithful Few-Step Flow Sampling（相同的种子，不同的图像？为实现种子忠实度的少步流采样：在低分辨率下早期决策）</strong></h2>
+
+  <h4><strong>问题：</strong>少步采样器能显著加快大型文本到图像流模型的生成，但即使从相同噪声出发，其结果也不再与标准50步采样器一致——主体、属性和布局都会改变，而不仅是细节出现差异。</h4>
+
+  <h4><strong>关键发现：</strong>种子忠实度的损失源于采样初期的决策过程。初始噪声中的粗粒度部分首先决定图像的整体结构，此时噪声水平仍高于0.9。少步采样器在最初几步就穿越这一区间，而这几步已覆盖其与50步参考采样器之间路径距离的25%–52%。由于这一阶段只决定粗结构，使用相同的粗噪声进行半分辨率采样，便能以约三分之一的成本做出几乎相同的决策。</h4>
+
+  <h4><strong>方法：</strong>论文提出 Decide-then-Render（DtR），一种无需训练的采样器：先通过少量低分辨率步骤确定构图，再利用种子自身的噪声重建全分辨率状态，最后渲染细节。</h4>
+
+  <h4><strong>实验结果：</strong>在4个大型模型上，DtR 比参考采样器快11–25倍；在各个加速档位下，其生成结果都比所有对比方法更接近参考结果，并获得更高的 ImageReward 评分，其中包括针对不同计算预算校准的少步调度方案和已发表的多分辨率采样器。</h4>
+
+  <h4><strong>进一步验证：</strong>在 FLUX.1-dev 上，即使加速约8倍，DtR 仍是最忠实的采样器，优于缓存类加速方法；用户研究表明，在86%的成对比较中，DtR 的样本被认为更接近参考结果。此外，DtR 可迁移到留出模型和视频生成任务，蒸馏模型也可充当其渲染器。</h4>
+
+  <h4><strong>项目链接：</strong><a href="https://duanhuiran.github.io/DtR">https://duanhuiran.github.io/DtR</a></h4>
+</article>
+<hr style="border: 0; height: 1px; background-color: #eee; margin: 20px 0;">
+<h2 style="font-weight: bold;">Next-Manip: On-Demand Agent-Policy Collaboration for Robotic Manipulation（Next-Manip：面向机器人操作的按需智能体—策略协同框架）</h2>
+
+<h4><strong>研究背景：</strong>通用机器人操作需要系统同时具备任务推理、失败恢复与精细控制能力，而受限于操作数据稀缺，单一策略难以获得这些能力。近期多模态智能体在任务推理与失败恢复方面展现出潜力，但缺乏可靠的细粒度控制，且推理成本高昂；学习型策略虽能高效执行细粒度操作，却难以应对超出其已学技能的任务。</h4>
+
+<h4><strong>核心问题：</strong>二者的互补优势提示了一种协同思路，但简单结合后，必须随着任务需求的变化反复判断应由哪一个执行器来行动；若每次决策都依赖智能体，则会带来不可接受的推理开销。</h4>
+
+<h4><strong>方法：</strong>为此，作者提出 Next-Manip——一种按需的智能体—策略协作框架，将执行器分配与代价高昂的智能体推理解耦。其关键设计包括：<br>（1）<strong>智能体调用控制器（Agent Invocation Controller, AIC）</strong>：通过一个轻量级分类器评估当前执行需求，在策略与智能体之间动态分配控制权，仅在必要时调用智能体；<br>（2）<strong>任务动态上下文（Task Dynamics Context, TDC）</strong>：将从上下文示例中提取的有信息量的操作变化封装为紧凑的任务参考，同时为智能体推理与执行器分配提供支撑。</h4>
+
+<h4><strong>实验结果：</strong>在两个仿真基准和真实世界实验中，Next-Manip 均取得了当前最优（SOTA）性能，同时有效降低了智能体的推理成本，验证了“按需调用智能体 + 策略精细执行”这一协作范式的有效性。</h4>
+<hr style="border: 0; height: 1px; background-color: #eee; margin: 20px 0;">
+<h2><strong>SceneDesigner++: A Unified 9-DoF Pose Control Framework for T2I and T2V Generation（SceneDesigner++：面向文本生成图像与视频的统一九自由度姿态控制框架）</strong></h2>
+
+<h4>精确的九自由度（9-DoF）姿态控制对于视觉内容生成至关重要，它使用户能够在三维空间中指定物体的位置、大小与朝向。然而，现有方法通常仅专注于文本生成图像（T2I）或文本生成视频（T2V）中的单一任务，在姿态可控性与时序一致性方面存在不足。</h4>
+
+<h4>本文提出 SceneDesigner++，一个统一框架，可在 T2I 与 T2V 生成中实现 9-DoF 姿态控制。作者构建了 ObjectPose9D++ 数据集，包含带有精确姿态标注的高质量图像与视频。基于该数据集训练的 SceneDesigner++ 结合了绝对姿态编码与相对姿态编码策略，将逐帧空间定位与帧间运动建模解耦：绝对姿态编码利用 CNOCS 映射序列提供明确的逐帧 9-DoF 姿态引导；相对姿态编码（VPRoPE）则将相对姿态信息融入旋转位置编码（RoPE），显式建模帧间姿态转移，从而促进物体运动的时序连贯性。</h4>
+
+<h4>此外，框架为每个注意力头引入可学习的正交变换，使不同注意力头能够捕捉互补的几何关系，同时保持输入特征范数以提升训练稳定性；并采用两阶段训练策略，分别学习绝对与相对姿态编码机制。得益于这一轻量且解耦的设计，SceneDesigner++ 还可与独立训练的相机控制模块集成，实现对物体运动与相机运动的单独或联合控制。</h4>
+
+<h4>作者进一步提出基准 T2IVPoseEval，用于评估 T2I 与 T2V 任务中的多样物体姿态与运动模式。大量实验表明，SceneDesigner++ 在姿态还原精度与运动质量上均持续优于相同骨干网络的基线方法。</h4>
+<hr style="border: 0; height: 1px; background-color: #eee; margin: 20px 0;">
+<h2><strong>Training decision models for simulating human respondents（训练决策模型以模拟人类受访者）</strong></h2>
+
+<h4>研究人员越来越多地将大语言模型（LLM）作为市场研究、联合分析和随机实验中的合成受访者。然而，使用现成生成式 LLM 获得的合成选择数据会使下游计量经济学推断产生偏差；无论是专有模型，还是提高推理强度，都无法可靠地减少这种偏差。</h4>
+
+<h4>本文研究用于“硅基采样”的决策模型（System One 架构）。研究者利用历史受访者层面的选择微观数据，通过条件最大似然估计更新 KEV 模型权重；训练在推断之前完成，且不使用目标研究的数据。</h4>
+
+<h4>在三种模型规模上，基于两个离散选择实验进行训练后，模型在四项来自新领域（疫苗、营养标签、消费者权益和人工智能）及新回答格式的留出研究中，将处理效应误差降低了 <strong>22% 至 89%</strong>。其中，小型选择训练模型在四项研究中的三项上，表现优于规模大得多的现成模型。</h4>
+
+<h4>尽管基于单项研究进行训练能够降低交叉熵，却可能加剧处理效应误差。因此，选择训练可与推断后校准形成互补，为估计人类偏好提供更强的起点。</h4>
+<hr style="border: 0; height: 1px; background-color: #eee; margin: 20px 0;">
+<h2 style="font-weight: bold;">P-FedSkill: A Personalized Federated Skill Learning Framework under Task Heterogeneity（任务异构下的个性化联邦技能学习框架）</h2>
+
+<h4 style="font-weight: bold;">技能学习是提升智能体性能的重要途径，但智能体轨迹往往包含敏感信息，无法直接在客户端间共享。为解决这一问题，联邦技能学习（FSL）应运而生：通过将轨迹蒸馏为紧凑的技能表示并上传至中央服务器，实现安全共享与协同学习。</h4>
+
+<h4 style="font-weight: bold;">然而，现有FSL方法通常仅依据技能相似度进行共享，未考虑不同技能对客户端异构任务的实际贡献，可能导致智能体性能下降。为此，论文提出个性化联邦技能学习框架P-FedSkill，由本地技能提取（LSE）、个性化技能选择（PSS）和任务感知技能路由（TASR）三个核心组件构成。</h4>
+
+<h4 style="font-weight: bold;">LSE首先从智能体轨迹中提取技能补丁，即任务的适用条件与执行策略，同时提取任务执行结果。PSS利用这些执行结果评估各技能补丁在客户端任务上的表现，并结合其任务适用条件，为每个客户端构建个性化技能集合。</h4>
+
+<h4 style="font-weight: bold;">TASR则根据技能补丁的适用条件，自适应地选择与当前任务高度相关的技能子集，以指导智能体执行。论文还为P-FedSkill中的个性化技能选择提供了理论保证，并通过大量实验验证了该框架的有效性。</h4>
+<hr style="border: 0; height: 1px; background-color: #eee; margin: 20px 0;">
+<h2><strong>More Powerful, Less Verifiable? Mitigating Hard-to-Verify Hallucinations in MLLM's Reinforcement Learning</strong>（更强却更难验证？缓解多模态大语言模型强化学习中的难验证幻觉）</h2>
+
+<h4>强化学习通过人类与环境的反馈提升模型能力，但越来越多的证据表明，过度优化奖励可能生成错误难以被人类察觉的输出。为应对这一问题，本文构建了 ITHV（图文幻觉可验证性数据集，Image-Text Hallucination Verifiability Dataset），包含 2,728 个以视觉为基础的测试样本，用于区分两类幻觉：人类易于发现的明显幻觉，以及人类难以识别的隐匿性幻觉。</h4>
+
+<h4>在此基础上，作者提出 DAPO-V，这是对 DAPO 算法的扩展：在设定可验证性感知风险预算的约束下最大化回答正确性。DAPO-V 将可验证性感知奖励与自适应双重控制相结合，对人类验证准确率较低的问题，其错误回答会被施加更大的惩罚；同时，引入的自适应乘子会根据风险预算的超出情况动态调节惩罚强度，使模型在追求性能提升的同时兼顾错误可被察觉的程度。</h4>
+
+<h4>在三个多模态大语言模型基座上的实验表明，DAPO-V 不仅提升了整体准确率，还相较于仅优化准确率的 DAPO 将隐匿性幻觉问题上的准确率提高了 5.78–9.72 个百分点。此外，盲测人类研究发现，DAPO-V 所生成的幻觉比基座模型中的幻觉更容易被识别，说明该方法有效缓解了“更强却更难验证”的问题。</h4>
+<hr style="border: 0; height: 1px; background-color: #eee; margin: 20px 0;">
+<h2><strong>Sequentially Acquiring Concept Knowledge to Guide Continual Learning（顺序获取概念知识以引导持续学习）</strong></h2>
+
+<h4>持续学习（CL）的目标是在适应新数据的同时保留旧数据中学到的知识，即兼顾可塑性与稳定性。现有方法主要通过平衡二者来缓解灾难性遗忘并促进学习，但训练样本的顺序与性质对学习过程的影响仍是尚未充分探索的因素。本文认为，CL算法应具备对输入样本进行排序的能力，依据样本与既有数据的关系及其对学习过程的影响进行优先级评估。</h4>
+
+<h4>为此，作者研究了根据输入数据与模型当前知识之间的语义关系进行评分和排序，是否能够提升持续学习效果，并提出SACK（Sequentially Acquiring Concept Knowledge，顺序获取概念知识）——一种即插即用的持续学习技术。SACK将模型的类别知识拆解为细粒度概念，计算每次经验中已学概念与新概念之间的关系，并利用这些关系知识对新样本进行优先级排序。</h4>
+
+<h4>在正则化、回放（replay）和基于提示（prompt）等多类持续学习方法上，并在类别增量与任务增量两种设置下的实验表明：集成SACK不仅能提高准确率、减少遗忘，还能有效处理长尾分布，使模型更聚焦于语义可解释的区域，并获得校准更佳、鲁棒性更强的模型，优于以往方法。</h4>
+<hr style="border: 0; height: 1px; background-color: #eee; margin: 20px 0;">
+<h2><strong>Online V-Learning with Adaptive Longitudinal Data（具有自适应纵向数据的在线V学习）</strong></h2>
+
+<h4><strong>研究背景：</strong>用于估计最优动态治疗策略的强化学习方法正 increasingly 应用于需要持续制定治疗决策的移动健康（mHealth）领域。Luckett 等人（2020）提出的 V-learning 可从离线轨迹中估计最优策略，但实际中的移动健康策略需要在线更新。批处理更新，即每累积一批新数据后重新估计策略，是介于离线学习与逐次观测更新之间的可行折中方案。</h4>
+
+<h4><strong>核心问题：</strong>由于每个批次的治疗策略均基于此前各批次患者的汇总数据估计，所得数据属于自适应收集，且患者轨迹之间存在依赖关系，而既有离线理论并未涵盖这一情形。本文针对批大小可变且确定的设定，建立在线 V-learning 的统计理论。</h4>
+
+<h4><strong>主要理论结果：</strong>当批次数固定、患者数持续增加时，价值函数估计在函数类上的一致收敛性、策略估计的一致性、策略类上的函数中心极限定理、学习所得策略估计价值的渐近正态性，以及相合方差估计量均得到建立。在一阶近似意义下，该在线程序的表现与首批数据之后始终采用最优策略的先知（oracle）基准相当。当患者数固定而批次数增加时，在持续可识别性条件下，估计的价值函数与策略仍保持一致。</h4>
+
+<h4><strong>模拟结果：</strong>在批次数固定、患者数增加的模拟中，即使采用自适应分配策略，置信区间也能达到接近名义水平的覆盖率，且在线程序的表现 closely 接近先知基准；在小规模队列经过多批次长期随访的场景中，学习所得策略的性能持续稳步改善。</h4>
+<hr style="border: 0; height: 1px; background-color: #eee; margin: 20px 0;">
+<h2><strong>STMemoLLM: A Spatial-Temporal Memory-Augmented LLM for Robust Traffic Forecasting（STMemoLLM：面向鲁棒交通预测的时空记忆增强大语言模型）</strong></h2>
+
+<h4><strong>研究背景与挑战：</strong>交通预测是智能交通系统的关键任务。传统深度学习模型通常高度依赖高质量观测数据；近期基于大语言模型的方法借助预训练知识提升了预测效果，但仍容易受到输入扰动的影响，且难以有效保留交通流中的长期时空模式。</h4>
+
+<h4><strong>核心方法：</strong>STMemoLLM引入“记忆原型”，将输入压缩为紧凑的摘要标记，同时从残差信号中提取可靠的动态变化，从而兼顾预测的稳定性与适应性。具体而言，记忆增强分词器将记忆原型和传感器特征编码为注意力偏置，引导相关传感器自适应压缩为语义摘要标记；记忆校准路由器则综合评估上下文偏差、压缩缺失程度和原型对齐情况，筛选可靠的残差信号，以补充摘要信息并抑制噪声。</h4>
+
+<h4><strong>实验结果：</strong>在8个真实世界数据集上的大量实验表明，STMemoLLM取得了当前最优的预测性能。在点掩码、加性高斯噪声、结构化数据缺失及训练数据有限等条件下，模型仍展现出较强的鲁棒性，验证了记忆增强机制对提升交通预测稳定性的有效性。</h4>
+
+<h4><strong>代码获取：</strong>项目代码已开源：<a href="https://anonymous.4open.science/r/STMemoLLM-70BF">https://anonymous.4open.science/r/STMemoLLM-70BF</a>。</h4>
+<hr style="border: 0; height: 1px; background-color: #eee; margin: 20px 0;">
+<h2><strong>One Phase Is Enough: Sim-to-Real Transfer with Direct Visual Reinforcement Learning（一个阶段就足够：基于直接视觉强化学习的仿真到现实迁移）</strong></h2>
+
+<h4><strong>研究背景：</strong>仿真到现实（Sim-to-Real）强化学习已展现出卓越的机器人行为，但直接从视觉输入部署策略仍面临挑战。常见做法是先利用特权状态观测通过强化学习训练教师策略，再通过模仿学习将其行为蒸馏到基于视觉的学生策略，然而学生策略的表现往往大幅低于教师策略。直接使用强化学习训练视觉策略虽前景广阔，但从零开始学习任务相关的视觉表征样本效率低下，使单阶段视觉强化学习难以实现。</h4>
+
+<h4><strong>核心方法：</strong>本文提出 DRIFT——一种实现高效单阶段视觉强化学习的简洁方案，直接使用测试阶段可获得的图像观测。其关键洞见是采用冻结的、预训练的基础视觉编码器，使强化学习能够专注于从已有视觉表征中学习控制策略。冻结编码器避免了代价高昂的视觉主干网络反向传播，而其预训练表征则支持策略从快速的光栅化仿真渲染高效迁移至真实世界。</h4>
+
+<h4><strong>实验结果：</strong>在架构、观测与计算预算完全匹配的条件下，DRIFT 优于两阶段蒸馏方法，并在三项机器人操作任务的真实世界平均成功率上取得 58.8% 的相对提升。受控仿真评估进一步表明，DRIFT 的相对优势从分布内条件下约 9% 扩大至分布外偏移下超过 61%，说明更强的泛化能力是实现更优真实世界迁移效果的重要原因。</h4>
+
+<h4><strong>项目主页：</strong><a href="https://jmarangola.github.io/one-phase-visual-rl/">https://jmarangola.github.io/one-phase-visual-rl/</a></h4>
+<hr style="border: 0; height: 1px; background-color: #eee; margin: 20px 0;">
+<h2><strong>LuxAvatar: Real-Time Relightable Head Avatars via Causal Neural Shading of 3D Intrinsic Proxies（LuxAvatar：通过三维内在属性代理的因果神经着色实现实时可重光照头部虚拟形象）</strong></h2>
+
+<h4><strong>研究目标：</strong>LuxAvatar 提出了一种前馈框架，仅需一张肖像即可实现头部虚拟形象的实时动画驱动与重光照，同时兼顾三维可控性与复杂的面部光照传输效果。</h4>
+
+<h4><strong>核心设计：</strong>该框架将头像合成分解为两个关键部分：可动画的三维内在高斯代理，以及因果式自回归神经着色器。高斯代理负责解耦标准空间中的几何与反射属性，并将形变后的高斯快速光栅化为与当前视角和运动状态一致的 PBR 缓冲，为神经渲染提供稳定、可控的三维表征。</h4>
+
+<h4><strong>神经渲染机制：</strong>神经着色器以 PBR 缓冲作为条件，将前向渲染建模为条件视频扩散过程，不再需要显式执行完整的 PBR 计算，即可根据目标光照合成真实自然的面部着色效果，呈现复杂的皮肤光照传输细节。</h4>
+
+<h4><strong>实时化策略：</strong>通过异构蒸馏，框架将预训练的多步双向重光照教师模型压缩为两步因果式自回归神经着色器，在继承广泛合成光照先验的同时，显著降低条件处理与解码延迟，从而支持实时流式生成。</h4>
+
+<h4><strong>领域适配：</strong>研究团队构建了混合重光照数据集，用于针对人类头部进行领域特定微调；该数据集同时涵盖真实的面部动态与基于物理的光照传输，有助于进一步提升模型在头部场景中的专门化表现。</h4>
+
+<h4><strong>实验结论：</strong>大量实验表明，LuxAvatar 能够实现兼具三维可控性的实时肖像动画与重光照，并在视觉保真度、运动控制能力和光照准确性方面优于现有最先进方法。</h4>
+<hr style="border: 0; height: 1px; background-color: #eee; margin: 20px 0;">
+<h2><strong>DuoWM: Integrating Dual 6-DoF Visual Flows into Action-Conditioned Drone World Model（将双重六自由度视觉流整合进动作条件无人机世界模型）</strong></h2>
+
+<h4>动作条件视频世界模型通常依据初始帧与相机轨迹来生成未来观测，但往往难以使相机指令与视觉动态保持一致，也难以完整刻画场景的六自由度（6-DoF）变换。为此，本文提出第一人称无人机视频世界模型 <strong>DuoWM</strong>，其核心是引入两种互补的视觉条件：<strong>动作流（Action Flow）</strong>将未来的相机位置与朝向投影到各个目标帧中，从而将相机运动指令与视觉动态精确对齐；<strong>物体流（Object Flow）</strong>则对初始观测进行前向扭曲（forward-warping），并叠加局部的 6-DoF 变换，以锚定由此产生的场景运动，使模型能够表征完整的六自由度场景变化。</h4>
+
+<h4>此外，作者提出<strong>变换感知预训练（transform-aware pretraining）</strong>：在标准的 RGB 视频训练之前，先将物体外观与其显式的变换轴进行配对学习，从而增强模型对空间运动与几何变换的理解能力。</h4>
+
+<h4>在 Sekai-drone 数据集上的实验表明，DuoWM 在视频质量、三维一致性以及轨迹跟随能力三方面均取得了最优结果。与当前最先进方法 Captain Safari 相比，该方法在真实域上将 FVD 和 LPIPS 分别降低 <strong>17.2%</strong> 和 <strong>21.6%</strong>，同时在游戏域将 AUC@30 从 0.5003 提升至 <strong>0.5719</strong>，AUC@15 从 0.3088 提升至 <strong>0.3747</strong>，验证了双流条件设计对提升动作条件世界模型几何准确性与指令跟随能力的有效性。</h4>
+<hr style="border: 0; height: 1px; background-color: #eee; margin: 20px 0;">
+<h2><strong>SHARPnP: Self-Supervised and Plug-and-Play Hyperspectral Super-Resolution from Real Noisy Unaligned Camera Measurements（SHARPnP：基于真实噪声与未对齐相机测量的自监督即插即用高光谱超分辨率）</strong></h2>
+
+<h4><strong>研究背景：</strong>低成本快照式高光谱相机能够在单次曝光中获取光谱图像，但存在空间分辨率有限和传感器噪声等不足。低成本的RGB相机可提供精细的可见光细节，以指导近红外（NIR）波段重建，却也会引入空间变化的跨相机错位问题。现有监督融合方法依赖规模较大的干净高分辨率高光谱数据集，对传感器噪声敏感，且难以泛化至新型传感器。</h4>
+
+<h4><strong>核心方法：</strong>论文提出SHARPnP，一种可解释、灵活的框架，将配准与重建相耦合，实现从含噪、未对齐测量数据出发的RGB引导高光谱超分辨率，整个过程无需干净参考图像。该方法通过一个固定的即插即用融合模块反向传播跨视角损失，以适配预训练配准模型；利用时间配对样本和重新加噪样本对，在含噪输入上实现无参考自监督。测试阶段进一步校准跨相机辐射特性并优化对齐，即插即用融合模块则采用顺序三波段去噪策略。</h4>
+
+<h4><strong>实验结果：</strong>在REAL基准数据集上，SHARPnP在干净输入的4×、8×和16×超分辨率任务中均优于监督融合基线方法；在高斯噪声条件下（σ=5/255、10/255），其4×超分辨率性能同样领先。对于原生RGB-HSI快照测量数据，该方法在无高分辨率参考的情况下重建了全部51个可见光—近红外波段，突破传统仅重建31个可见光波段的限制。</h4></div>
