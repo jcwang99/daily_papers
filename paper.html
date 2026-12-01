@@ -1,163 +1,59 @@
-<div id="news-summary-container" style="max-width: 800px; margin: 0 auto; padding: 20px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;"><h2><strong>MemAnchorWorld: A Sparse World Model with Horizon-Conditioned Memory Retrieval for Autonomous Driving（MemAnchorWorld：一种面向自动驾驶且具有预测时域条件记忆检索的稀疏世界模型）</strong></h2>
-
-<h4 style="font-weight: normal;">针对4D语义占用预测，现有稀疏世界模型通过少量演化查询高效预测未来几何与语义，但在长时预测中难以充分利用历史时序证据；历史信息主要隐含于场景状态，导致误差在连续预测步骤中传播累积，并引发几何与语义偏移。</h4>
-
-<h4 style="font-weight: normal;">为此，论文提出MemAnchorWorld，一种显式检索相关历史几何与语义证据的稀疏占用世界模型。受冯·雷斯托夫效应启发，作者引入预测时域条件的分层双路径记忆锚点检索机制，依据历史信息的有效年龄与语义兼容性，结合查询级候选选择和点级记忆锚点检索，为不同预测时刻的稀疏点提供历史证据；同时设计点级残差适配器，由任务与预测时域联合门控，分别控制对语义、占用置信度和空间位置的残差修正。</h4>
-
-<h4 style="font-weight: normal;">在Occ3D-nuScenes上，MemAnchorWorld在1–3秒预测时域取得平均mIoU 13.55%、平均IoU 22.84%，两项指标均达到当前最优性能。</h4>
+<div id="news-summary-container" style="max-width: 800px; margin: 0 auto; padding: 20px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;">本站仅限主流 Coding 客户端/CLI 使用，支持：Codex、Claude Code、OpenCode、Magpie、DeepSeek Harness、ZCode、Pi、Oh My Pi。当前客户端不支持。
 <hr style="border: 0; height: 1px; background-color: #eee; margin: 20px 0;">
-<h2><strong>Gaussian Belief Propagation and Periodic Jacobi Matrices on Trees: Spectral Curve, Antibound Poles, and Fixed Points（树上的高斯信念传播与周期Jacobi矩阵：谱曲线、反束缚极点与不动点）</strong></h2>
-<h4>本文研究周期Jacobi算子在通用覆盖树上的对角Green函数，证明其满足有限连通无环基多重图上的标量高斯信念传播协方差方程。</h4>
-<h4>核心结果之一是：当环秩至少为2时，对任意实势和非零实权重，Green函数在两个Perron值处均延拓为简单反束缚极点，从而证明Christiansen、Simon和Zinchenko的猜想；正权重情形下该极点结果也包含自环。</h4>
-<h4>在无环图上，较低极点对应walk-summability阈值；能量严格位于该阈值与谱底之间时，至少存在两个具有正定局部信念的不动点。连通简单图上，某些系数产生正解紧分支，当且仅当图包含两个顶点不相交、环秩至少为2的连通子图。</h4>
-<h4>协方差曲线通常不可约，每个无度1顶点的边子集对应一个sheet。环秩至少为2且系数一般时，对角Green函数、无限半树m函数和态密度Stieltjes变换均具有该度数，回答了Avni、Breuer和Simon的问题。</h4>
-<h4>进一步地，符号Jacobi矩阵的所有特征值均为反束缚极点；符号主子矩阵可分类\((\sum_i V_i)dz\)具有非零留数的有限点，其中\(V_i\)为顶点方差，并给出亏格公式。在\(K_4\)上零势和单位权重附近，独立改变系数会使覆盖谱保持为区间，反驳Avni、Breuer和Simon关于“所有谱隙打开的参数密度”的猜想。</h4>
-<h4>在块模型中，一般不可约性与唯一性判据得到推广；均匀维数为\(p\)时，其度数可超过标量度数\(L\)对应的\(L^p\)。标量理论的部分内容已在Lean 4与Mathlib中形式化验证。</h4>
+本站仅限主流 Coding 客户端/CLI 使用，支持：Codex、Claude Code、OpenCode、Magpie、DeepSeek Harness、ZCode、Pi、Oh My Pi。当前客户端不支持。
 <hr style="border: 0; height: 1px; background-color: #eee; margin: 20px 0;">
-<h2><strong>Will AI Replace Juniors? How Task Complexity Reduces Automation Risk（人工智能会取代初级员工吗？任务复杂性如何降低自动化风险）</strong></h2>
-<h4><strong>研究问题：</strong>任务复杂性如何影响企业以人工智能（AI）工具替代入门级劳动力的意愿。</h4>
-<h4><strong>研究方法：</strong>基于德国信息经济与制造业1,435家企业经理的预注册调查实验，随机让管理者考虑长期额外产能需求，任务分别为结构化、标准化任务，或需要专业判断、情境知识和独立解决问题的复杂任务。</h4>
-<h4><strong>核心发现：</strong>相比标准化任务，复杂任务使管理者以AI替代而非招聘入门级员工的意愿在五点量表上降低0.54分，并使人类监督的重要性提高0.15分。</h4>
-<h4><strong>补充发现：</strong>预处理反应显示，管理者预期AI应用会减少入门级员工和有经验员工的招聘，但对入门级员工的招聘减少显著更强。</h4>
+本站仅限主流 Coding 客户端/CLI 使用，支持：Codex、Claude Code、OpenCode、Magpie、DeepSeek Harness、ZCode、Pi、Oh My Pi。当前客户端不支持。
 <hr style="border: 0; height: 1px; background-color: #eee; margin: 20px 0;">
-<h2><strong>Can Multimodal Fusion MakeSense for Embodied Vision in Degraded Sensing?（多模态融合能否在退化感知中为具身视觉带来意义？）</strong></h2>
-<h4><strong>核心问题：</strong>具身视觉系统依赖互补传感器在环境变化中感知并行动，但即使模型支持任意传感器子集，也可能出现“负融合”：增加传感器反而提高预测误差。</h4>
-<h4><strong>方法提出：</strong>作者提出 MakeSense 多模态融合框架，在私有流中保留各传感器特有证据，并通过共享瓶颈 token 融合信息；训练时配对同一退化观测的全视图与子集视图，惩罚“传感器更多但误差更高”的情况。</h4>
-<h4><strong>关键设计：</strong>在几何条件允许时，距离读出仅使用测距测量，其余预测则利用所有可用输入，从而兼顾传感器特异性与多模态互补性。</h4>
-<h4><strong>实验结果：</strong>五个数据集的配对测试揭示了有益和有害的传感器添加。MakeSense 在 MM-Fi 上减少了负融合；借助轻量适配器和逐数据集训练，同一设计还提升了 MMAUD 的 UAV 定位、V2X-Real 的协同 3D 检测、RELI11D 的少样本姿态迁移，以及 Humanoid-Everyday 的指令预测。</h4>
-<h4><strong>扩展价值：</strong>在 Humanoid-Everyday 中，基于冻结核心输出训练的世界模型，在较长测试时域上比线性基线更准确地预测未来融合状态。MakeSense 可支持人类活动、空中系统、机器人和自动驾驶等场景中的具身感知。</h4>
+本站仅限主流 Coding 客户端/CLI 使用，支持：Codex、Claude Code、OpenCode、Magpie、DeepSeek Harness、ZCode、Pi、Oh My Pi。当前客户端不支持。
 <hr style="border: 0; height: 1px; background-color: #eee; margin: 20px 0;">
-<h2><strong>GreenDynaMix: Thermal-Aware Dynamic Mixed-Precision MoE LLM Inference Systems（GreenDynaMix：热感知动态混合精度MoE大语言模型推理系统）</strong></h2>
-<h4>LLM持续推理会产生大量热量，加剧硅老化并降低GPU可靠性；GPU温度随负载强度和环境条件持续波动，需实时频率缩放以维持安全温度，但这往往牺牲吞吐量或精度。</h4>
-<h4>为此，论文提出GreenDynaMix，首个将基于DVFS的热管理器与动态精度调优吞吐补偿器联合集成的运行时系统。</h4>
-<h4>其敏感度感知分配器利用MoE路由器中的内在重要性信号，为关键专家分配更高精度，从而保持精度。</h4>
-<h4>在服务器、桌面和嵌入式平台上的实验表明，GreenDynaMix可将LLM推理期间GPU温度诱导的老化速率降低25%–33%。</h4>
-<h4>无需离线剖析或模型重训练，在8位/4位混合精度下以0.9%–1.6%的困惑度代价恢复吞吐量；当内存限制迫使采用4位/2位混合精度时，困惑度代价升至9.4%。</h4>
+本站仅限主流 Coding 客户端/CLI 使用，支持：Codex、Claude Code、OpenCode、Magpie、DeepSeek Harness、ZCode、Pi、Oh My Pi。当前客户端不支持。
 <hr style="border: 0; height: 1px; background-color: #eee; margin: 20px 0;">
-<h2><strong>Noise-Level Adjacency in Diffusion Training（扩散训练中的噪声级邻接性）</strong></h2>
-<h4>论文指出，扩散模型通常在所有噪声水平上共享一个网络，尽管训练目标是逐点定义于噪声水平。若各相邻噪声水平可独立处理，则相同总参数量的分离网络应能匹配共享网络；但图像任务中共享权重效果更好，说明模型隐式依赖噪声水平的顺序。</h4>
-<h4>核心观点：噪声水平顺序主要通过“邻接性”而非“方向”影响扩散模型。共享网络的拟合误差下界，由相邻后验均值之间的距离减去网络在相邻嵌入间可改变量决定。在高斯混合与CIFAR-10上，反转嵌入保持邻接关系且拟合误差不变，而打乱嵌入会提高误差。</h4>
-<h4>研究进一步排除“远距离噪声级共享”是收益来源：连续区间上的分离网络在相同宽度下可匹配共享网络；固定参数时，在相同位置破坏邻接的代价低于完全打乱的40%。按相邻后验均值距离等份额划分噪声级，可降低除最小网络外所有网络的误差。</h4>
-<h4>结论：噪声级顺序通过邻接性进入扩散模型，而方向属于设计选择。代码：<a href="https://github.com/TSUITUENYUE/Noise-Level-Adjacency-in-Diffusion-Training">https://github.com/TSUITUENYUE/Noise-Level-Adjacency-in-Diffusion-Training</a>。</h4>
+本站仅限主流 Coding 客户端/CLI 使用，支持：Codex、Claude Code、OpenCode、Magpie、DeepSeek Harness、ZCode、Pi、Oh My Pi。当前客户端不支持。
 <hr style="border: 0; height: 1px; background-color: #eee; margin: 20px 0;">
-<h2><strong>Breaking the Binary-Lifting Barrier for DNA Minimizer Density: Exact Optimization of a Native 4-ary Order at (w, k) = (12, 5)（打破DNA最小化器密度的二值提升屏障：在(w,k)=(12,5)下精确优化原生四元序）</strong></h2>
-<h4>Minimizer方案通过Σ^k上的全序π，从每个长度为w的连续k-mer窗口中至少采样一个k-mer。对DNA（σ=4），GreedyMini、OptMini等先进查找方案先优化二进制序（2^k个秩），再通过“一个位平面主排序、另一位平面按字典序打破2^k路并列”提升到Σ^k。在(w,k)=(12,5)时，该投影会把32个DNA 5-mer锁入连续块，使活跃的通用命中集（UHS）前缀仅覆盖1024个5-mer中的448个；OptMini(k5-w12-13.txt)的精确期望DNA密度为2246214544/2^34≈0.1307468945，GreedyMini(w12_k5.gm)为2248978620/2^34≈0.1309077849。</h4>
-<h4>本文绕过二进制提升，直接在原生4元排列（|Σ^k|=1024）上从零优化，方法包括：(i) 在B(4,4)（256个状态）上的精确de Bruijn端点转移矩阵动态规划；(ii) 加权集合覆盖比例初始化器SetCover4，生成紧凑的U=314 UHS前缀；(iii) 位掩码稀疏模拟退火，保持零成本w-walk-free尾部不变量；(iv) 两遍O(N)精确最佳插入扫描，并结合大邻域毁坏-重建搜索。</h4>
-<h4>所得显式4元序达到精确期望DNA密度2234289615/2^34≈0.130052772292（密度因子1.690686）。在8200字节查找存储（1280字节位打包）下，其被计入窗口上下文较OrensteinLab/Minimizers减少11924929个（相对-0.530890%），较w12_k5.gm减少14689005个（相对-0.653141%）。热启动松弛在U=379处停滞（0.1301728789），而原生4元初始化在所有2+2核苷酸划分上打破了32/32个高位块。</h4>
+本站仅限主流 Coding 客户端/CLI 使用，支持：Codex、Claude Code、OpenCode、Magpie、DeepSeek Harness、ZCode、Pi、Oh My Pi。当前客户端不支持。
 <hr style="border: 0; height: 1px; background-color: #eee; margin: 20px 0;">
-<h2><strong>Metamorphic Testing of Learned Spatial Surrogates for Transit Accessibility（面向公共交通可达性的学习型空间代理模型蜕变测试）</strong></h2>
-<h4>公交网络设计需要评估大量候选方案，但详细可达性计算过慢，难以在优化循环中反复使用，因此作者训练神经代理模型进行近似。</h4>
-<h4>该模型在给定候选公交网络及固定铁路服务、周边机会信息的条件下，预测可达性的空间变化；研究在地理留出区域将预测结果与路由推导目标比较，并在受控输入变化下检验指定定性关系。</h4>
-<h4>通过构造网络上的参考计算，评估具有路由级对应关系之关系的适用性。结果表明：具有正向预测能力的模型仍可能无法通过基本连通性测试；一项针对性干预显著提高两个连通性关系的通过率，同时预测能力也得到改善。</h4>
-<h4>核心结论：当学习模型被用作优化目标时，平均预测误差并不充分；应分别报告预测一致性与受控行为测试结果。</h4>
+本站仅限主流 Coding 客户端/CLI 使用，支持：Codex、Claude Code、OpenCode、Magpie、DeepSeek Harness、ZCode、Pi、Oh My Pi。当前客户端不支持。
 <hr style="border: 0; height: 1px; background-color: #eee; margin: 20px 0;">
-<h2><strong>LimoBench: How Street Smart Are Large Language Models?（LimoBench：大型语言模型有多“街头智慧”？）</strong></h2>
-<h4><strong>研究背景：</strong>大语言模型已广泛用于地理空间应用，如地图问答、基于位置的服务和空间数据库自然语言接口，但其是否真正具备位置感知能力、能否可靠理解并精确回答涉及真实坐标、兴趣点和地理距离的问题仍存疑。</h4>
-<h4><strong>核心贡献：</strong>提出 LimoBench，一个街道级位置查询基准，包含 82 个自然语言位置查询，覆盖七类典型空间操作：地理编码、逆地理编码、路径规划、方向性、范围搜索、k 近邻搜索和空间连接。查询基于美国印第安纳州 West Lafayette 的真实地图数据，并按位置复杂度和语义复杂度分级，用于测试大语言模型从简单查找到多步空间推理的街道级空间感知能力。</h4>
-<h4><strong>方法：</strong>提出 Limo，一种基于模型上下文协议（MCP）的方法，通过一组紧凑工具将大语言模型与由 PostGIS 支持的空间数据连接，以增强其位置感知能力。</h4>
-<h4><strong>关键发现：</strong>未接地的模型在不同空间操作上大多仅达到个位数准确率，例如 GPT-6 Luna 为 3.1%；而同一模型通过 MCP 接入 Limo 空间工具后，准确率接近完美，GPT-6 Luna 达到 99.3%。这表明当前大语言模型的街道级空间知识有限且不可靠，而空间接地能够以适中开销提供准确答案：GPT-6 Luna 的额外开销为 +0.2 秒延迟、7.7 倍 token 和 2.2 倍成本。</h4>
-<h4><strong>发布内容：</strong>作者发布该基准、Limo 工具集和评估代码，以鼓励社区评估自身的位置感知大语言模型方法。</h4>
+本站仅限主流 Coding 客户端/CLI 使用，支持：Codex、Claude Code、OpenCode、Magpie、DeepSeek Harness、ZCode、Pi、Oh My Pi。当前客户端不支持。
 <hr style="border: 0; height: 1px; background-color: #eee; margin: 20px 0;">
-<h2><strong>TokenMatte: Unlocking T2V Diffusion Priors for Pixel-Native Video Matting（TokenMatte：释放文本到视频扩散先验，用于像素原生视频抠像）</strong></h2>
-<h4><strong>研究问题：</strong>高分辨率视频抠像需要准确恢复连续 alpha 值，包括细发、软边界和运动模糊，但密集 alpha 监督数据仍然稀缺。预训练文本到视频扩散 Transformer（DiT）具有丰富时空先验，而现有生成式视频抠像方法通常通过 RGB 训练的 VAE 潜变量预测 alpha，可能削弱细节并增加解码开销。</h4>
-<h4><strong>核心方法：</strong>提出 TokenMatte，将预训练视频 DiT 适配为单次、无需辅助输入的 RGB 到 alpha 预测器，并采用像素原生输出接口。其核心是单个共享线性读出层，将每个时空 token 直接映射到对应的 \(t \times p \times p\) alpha 像素块，在同一局部视频块内同时预测空间细节和时间变化；平铺这些块即可生成全分辨率 alpha 序列，无需卷积解码器或学习式上采样。</h4>
-<h4><strong>关键优势：</strong>预测的 alpha 直接在像素空间监督，真值 alpha 不进入 VAE，从而消除目标侧 alpha 编码和输出侧 VAE 解码。方法利用预训练视频先验，仅使用现有公开抠像数据集训练，无需额外数据整理，推理时也无需辅助输入。</h4>
-<h4><strong>实验结果：</strong>与匹配的潜变量输出基线相比，像素原生接口在提升抠像精度的同时实现 1.51 倍推理加速。TokenMatte 在 VideoMatte、YouTubeMatte 和 V-HIM60 上建立了新的无辅助输入最先进性能。</h4>
+本站仅限主流 Coding 客户端/CLI 使用，支持：Codex、Claude Code、OpenCode、Magpie、DeepSeek Harness、ZCode、Pi、Oh My Pi。当前客户端不支持。
 <hr style="border: 0; height: 1px; background-color: #eee; margin: 20px 0;">
-<h2><strong>Worth the Wait? How Response Time and Streaming Shape Judgments of Generative AI Answers and Chatbot Engagement（等待是否值得？响应时间与流式输出如何影响对生成式AI回答的判断及聊天机器人参与度）</strong></h2>
-<h4>该研究探讨生成式AI聊天机器人的响应速度与流式呈现方式如何影响用户对回答质量的判断及持续互动意愿。基于大语言模型的AI回答如今速度差异显著：推理模型会先“思考”再回复，而缓存可使旧答案瞬间返回；盲测偏好投票常被用来评价模型，但答案的交付方式本身可能影响判断。</h4>
-<h4>研究利用自然使用中的三类变化进行检验。第一，在法国政府聊天机器人竞技场 compar:IA 中，对重复提示随机采用“边生成边流式显示的新回答”或“同一模型此前存储、一次性显示的回答”。同一提示下，回放存储答案使答案在决定性盲测投票中获胜概率降低25.8个百分点；同一存储文本流式呈现时赢得57%的决定性投票，直接回放时仅赢得29%，且投票者认为回放答案更不完整、更肤浅、更常出错。</h4>
-<h4>第二，供应商拥堵会减慢流式回答。在324,029段对话中，较慢回答在投票中未带来可检测的净收益，但较慢的首次交流会降低访客继续提出后续问题的可能性。第三，在4,378,514条来自日常ChatGPT使用的WildChat回复中，因拥堵而变慢的回复使用户更不可能继续对话。</h4>
-<h4>核心结论是：交付方式会改变盲测投票，且方向与竞技场设计者预期相反；等待会抑制后续提问，而当两个回答都较慢时，这种影响难以被成对比较投票捕捉。研究对AI服务如何缓存与流式输出答案、如何配置延迟预算，以及偏好排行榜如何评估模型具有重要启示。</h4>
+本站仅限主流 Coding 客户端/CLI 使用，支持：Codex、Claude Code、OpenCode、Magpie、DeepSeek Harness、ZCode、Pi、Oh My Pi。当前客户端不支持。
 <hr style="border: 0; height: 1px; background-color: #eee; margin: 20px 0;">
-<h2><strong>What If Chinese Were Latinized? A Counterfactual Study of Input Representation, Tokenization, and Language Modeling（如果中文被拉丁化会怎样？输入表示、分词与语言建模的反事实研究）</strong></h2>
-<h4>该研究提出反事实问题：若中文按拉丁新文字运动的主张被拉丁化，会对中文NLP产生什么影响？同音词与声调标注使问题复杂化。作者将中文语料转换为音节分隔的拼音，并从零训练superBPE分词器。</h4>
-<h4>结果显示：拼音词表不仅出现预期的同音词碰撞，其fertility还比汉字表示约高10%；替代BPE配置会改变两种表示之间的相对fertility。进一步在汉字与拼音上预训练Llama风格模型后发现，拼音模型在每字符困惑度、同音消歧及整体ZhoBLiMP最小对准确率上均更差；探索性音系探针中两种表示均接近随机水平。</h4>
-<h4>核心观点是：书面输入表示并非中性编码，表示选择会影响语言建模及下游性能。中文拉丁化虽未实际发生，但韩语谚文和越南语拉丁字母曾替代汉字；本研究测得的代价可为这些语言的建模投入重点提供参考。</h4>
+本站仅限主流 Coding 客户端/CLI 使用，支持：Codex、Claude Code、OpenCode、Magpie、DeepSeek Harness、ZCode、Pi、Oh My Pi。当前客户端不支持。
 <hr style="border: 0; height: 1px; background-color: #eee; margin: 20px 0;">
-<h2><strong>Deep Reinforcement Learning for Multi-UAV Data Harvesting Under Variable Team Sizes and Agent Loss（可变团队规模与智能体损失下的多无人机数据采集深度强化学习）</strong></h2>
-<h4>针对通信基础设施受限导致无线传感器无法卸载测量数据的问题，无人机可利用机动性进行本地数据采集，多无人机协同可高效、冗余覆盖偏远区域；多智能体强化学习（MARL）可学习去中心化协调策略。</h4>
-<h4>但为不同团队规模和传感器数量分别训练策略成本高，固定规模策略在智能体故障时较脆弱。为此，论文提出F-MADDPG——MADDPG的灵活变体，支持不同数量无线传感器和无人机下的数据采集，并能适应任务中永久移除智能体的突发灾难性故障。</h4>
-<h4>研究将F-MADDPG与使用多层感知机（MLP）的MADDPG基线比较，并评估基于团队规模采样和智能体终止暴露的训练策略。结果表明：F-MADDPG可在所评估的种群规模上学习，平均完成任务更快；逆基数团队规模采样优于均匀采样；在永久智能体损失后仍有效；训练中暴露故障未带来一致收益。</h4>
+本站仅限主流 Coding 客户端/CLI 使用，支持：Codex、Claude Code、OpenCode、Magpie、DeepSeek Harness、ZCode、Pi、Oh My Pi。当前客户端不支持。
 <hr style="border: 0; height: 1px; background-color: #eee; margin: 20px 0;">
-<h2><strong>Optimal Private Gaussian Multi-sampling（最优私有高斯多重采样）</strong></h2>
-<h4>论文给出近似 \((\varepsilon,\delta)\)-差分隐私下高斯多重采样的多项式时间算法，其样本复杂度在忽略对数因子意义下达到最优。核心构造使用 \(\widetilde{O}(m+d\sqrt{m}/\varepsilon)\) 个来自未知均值与协方差的 \(d\) 维高斯分布 \(P\) 的独立输入样本，生成 \(m\) 个严格独立输出，且输出联合分布与 \(P^{\otimes m}\) 的总变差距离为 \(\alpha\)。下界即使在允许相关输出并保持相同联合精度时仍成立，说明严格独立除对数因子外不会带来额外样本成本。</h4>
-<h4>相较对每个输出分别运行单采样器所需的 \(\widetilde{O}(md/\varepsilon)\) 总样本量，该构造将样本成本对输出数 \(m\) 的依赖从线性降为平方根。方法基于稳定的加权统计量，并通过比较联合输出密度得到随批次大小平方根增长的隐私界；稳定性步骤会降低高影响记录的权重，且可能拒绝整个批次，这些操作可能使输出相关。论文的修正步骤在保持差分隐私与联合精度的同时恢复了输出的严格独立性。</h4>
+本站仅限主流 Coding 客户端/CLI 使用，支持：Codex、Claude Code、OpenCode、Magpie、DeepSeek Harness、ZCode、Pi、Oh My Pi。当前客户端不支持。
 <hr style="border: 0; height: 1px; background-color: #eee; margin: 20px 0;">
-<h2><strong>Curvature-Equilibrated Policy Optimization for Deep Reinforcement Learning（深度强化学习的曲率均衡策略优化）</strong></h2>
-<h4><strong>研究问题：</strong>深度强化学习中的actor优化通常依赖梯度，但传统一阶优化器未显式利用神经actor损失的局部曲率。</h4>
-<h4><strong>核心方法：</strong>提出EQUIP（Curvature-Equilibrated Gradients for Policy Search，面向策略搜索的曲率均衡梯度），通过均衡正负曲率来平衡actor参数空间的局部收缩与扩张；构造轨迹信息驱动的搜索子空间，并利用actor损失的投影Hessian建立有界局部度量，以实现曲率均衡。</h4>
-<h4><strong>优化机制：</strong>一阶损失匹配保持actor损失的近似一阶下降；梯度混合与基于曲率的梯度选择共同调整用于actor优化的梯度。</h4>
-<h4><strong>理论贡献：</strong>建立曲率均衡的几何性质，推导梯度对齐与幅度的界，并识别直接梯度更新下改进actor损失下降及收敛至稳定点的条件。</h4>
-<h4><strong>集成与实验：</strong>将EQUIP集成到SAC中，且不修改actor损失、critic学习或回放机制；在6个MuJoCo连续控制基准上，EQUIP-SAC的平均样本效率高于SAC和两种二阶策略优化基线。消融实验进一步表明，曲率均衡与轨迹信息几何对策略训练有益。</h4>
+本站仅限主流 Coding 客户端/CLI 使用，支持：Codex、Claude Code、OpenCode、Magpie、DeepSeek Harness、ZCode、Pi、Oh My Pi。当前客户端不支持。
 <hr style="border: 0; height: 1px; background-color: #eee; margin: 20px 0;">
-<h2><strong>The Socratic PAUSE: safeguarding scientific judgement at AI speed（苏格拉底式暂停：在AI速度下守护科学判断）</strong></h2>
-<h4><strong>核心观点：</strong>生成式AI能在数分钟内把初步科学问题转化为假设、方法、代码和解释，但“生成贡献”并不等于“值得科学依赖”。研究者仍须审查其证据、假设与影响，并对是否依赖该贡献负责。文章借用爱因斯坦关于科学发现的草图指出：AI显著加速了发现，却远未同等加速证明与辩护。</h4>
-<h4><strong>主要风险：</strong>在人机研究合作中，信心可能先于证据增长，主要表现为三种机制：递归强化、来源丢失、对AI生成贡献的依赖校准失当。若未充分审查就把这些贡献带入后续主张或决策，便会累积“验证债务”。</h4>
-<h4><strong>提出方案：</strong>文章提出“苏格拉底式暂停”（Socratic Pause），即在关键决策节点设置有意检查点：AI贡献保持暂定，由研究者审查其依据。PAUSE协议包含五步：明确主张、提问与质疑、揭示假设与替代方案、审查证据、行使判断；最后记录决定：接受、修改、拒绝或推迟。</h4>
-<h4><strong>目标与评估：</strong>文章说明AI研究工具如何支持而非取代人类判断，并提出评估框架，检验该实践是否改善验证、决策与独立理解。其目标是既保留借助AI探索的自由，又确保对工作负责者能够说明：检查了什么、仍有哪些不确定、以及为何下一步是合理的。</h4>
+本站仅限主流 Coding 客户端/CLI 使用，支持：Codex、Claude Code、OpenCode、Magpie、DeepSeek Harness、ZCode、Pi、Oh My Pi。当前客户端不支持。
 <hr style="border: 0; height: 1px; background-color: #eee; margin: 20px 0;">
-<h2><strong>Every Edit Its Own Budget: Per-Instruction Token Freezing for Training-Free Acceleration of Multi-Edit Image Editing（每个编辑拥有独立预算：面向多编辑图像编辑免训练加速的逐指令 Token 冻结）</strong></h2>
-<h4>当一条指令包含多个编辑时，基于指令的图像编辑加速十分困难。现有面向流匹配图像编辑器的免训练加速方法通常用全图统一阈值跳过预测已稳定的 Token，但这会优先冻结较小、收敛较慢的编辑，导致用户要求的编辑消失。</h4>
-<h4>论文提出 TIDE（Training-free Instruction-aware Drift-based Editing，免训练、指令感知、基于漂移的编辑），核心是为每个指令部分分配独立计算预算。TIDE 首先通过非平衡最优传输，在编辑器自身注意力中定位每个指令部分对应区域，无需掩码或外部模型；其次，当某个 Token 的漂移相对其所属部分足够小时将其冻结，并沿直线路径移动到端点估计；最后，由稀疏引擎仅计算剩余 Token。</h4>
-<h4>理论方面，论文证明与指令部分无关的规则无法保证每个部分的误差预算，刻画了每个部分的最优阈值策略（至多存在每部分一个并列类），并推导了本文规则达到该最优策略的条件。</h4>
-<h4>实验方面，在 FLUX.2 Klein 上，单一全局阈值在 MICE-Bench 中 89% 的图像上至少破坏一个编辑的预算；TIDE 在相同或更高速度下最多减少 77% 的编辑丢失（MICE-Bench 上为 48%），该差距得到人类评分者确认。在多步 Klein Base 上，TIDE 在六个基准上均为最快对比方法（4.81–4.89 倍），相比原始方法所需 TFLOPs 减少 5.3 倍，为论文测得的最大节省。相同设置下，TIDE 在第二模型家族 Qwen-Image-Edit-2511 上也是最快对比方法（3.46–3.52 倍），并在全部六个基准上编辑丢失最少。代码将公开。</h4>
+本站仅限主流 Coding 客户端/CLI 使用，支持：Codex、Claude Code、OpenCode、Magpie、DeepSeek Harness、ZCode、Pi、Oh My Pi。当前客户端不支持。
 <hr style="border: 0; height: 1px; background-color: #eee; margin: 20px 0;">
-<h2><strong>One Step, Four Clocks: How GUI Agents Fall Out of Step（一步四钟：GUI智能体如何失步）</strong></h2>
-<h4><strong>核心问题：</strong>GUI 智能体可能选对动作，却会在思考/决策期间因界面变化而失败；仅用延迟无法解释，因为动作可能在不同交互阶段失效。</h4>
-<h4><strong>建模与实验：</strong>将过程建模为四个事件——环境变化、观察可用、决策提交、动作接收（EODA），并提出 ChronotopeGym，在暂停（Paused）、回放（Replay）和实时（Live）执行下研究失败。</h4>
-<h4><strong>关键发现：</strong>在五个任务中，智能体在响应仍有效时可成功，但在 Live 下仍可能失败，即使动作满足截止时间。Moving Balloon 任务中，更新待处理点击可将成功率从 0% 提升到 100%，且不改变响应时间。</h4>
-<h4><strong>系统与结果：</strong>驻留加速器的 GUI 控制器 Chronotope 维护紧凑交互历史，并选择性保留、更新或重新决策待处理动作。相比 Agent S3，27B 模型的端到端延迟中位数降低 85.5%，在 8 秒截止时间下将 Live 成功率从 0% 扩展到 100%。</h4>
-<h4><strong>结论：</strong>Chronotope 通过紧凑交互历史、判断何时保留/修正/替换动作，以及无需冗长反思、推理和 grounding 调用的高效架构，实现实时 GUI 控制。</h4>
+本站仅限主流 Coding 客户端/CLI 使用，支持：Codex、Claude Code、OpenCode、Magpie、DeepSeek Harness、ZCode、Pi、Oh My Pi。当前客户端不支持。
 <hr style="border: 0; height: 1px; background-color: #eee; margin: 20px 0;">
-<h2><strong>Don't Miss the Forest for the Trees: Zero-Shot Skeleton Action Recognition with Hyperbolic Hierarchical Semantic Prototypes（不要只见树木不见森林：基于双曲层次语义原型的零样本骨架动作识别）</strong></h2>
-<h4>论文指出，零样本骨架动作识别几乎只在平坦叶子标签上评估，尚未验证表示能否同时刻画包含动作的更高层概念。实验发现，强叶子对齐并不能迁移到祖先概念：在四个 NTU RGB+D 划分上，八种平坦方法的叶子 Top-1 均值为 57.86%–73.29%，但独立解码下的平均全路径准确率仅为 6.15%–31.21%。</h4>
-<h4>为此提出 H²SP（Hyperbolic Hierarchical Semantic Prototype）框架，在双曲空间 Lorentz 模型中表示动作分类体系的每个节点。其核心包括：不直接为每个节点学习自由向量，而是在单一树级门控下通过递归父子测地线插值合成层次感知原型；在已见类别上利用切空间语义与分布对齐，将叶子原型锚定到骨架运动；用软蕴含锥正则项鼓励有方向的父子包含关系，并将该运动锚定传播到祖先概念。</h4>
-<h4>论文在独立解码与级联解码下评估层次概念预测，并在不重训练的情况下迁移到另一分类体系。四个划分上，H²SP 取得所评估方法中最佳的平均独立与级联全路径准确率，同时叶子 Top-1 为可比的 72.40%。迁移到替代分类体系后，其在每个划分与解码模式下均优于平坦基线和同树欧氏对照，表明其概念级对应关系可超越训练分类体系。</h4>
+本站仅限主流 Coding 客户端/CLI 使用，支持：Codex、Claude Code、OpenCode、Magpie、DeepSeek Harness、ZCode、Pi、Oh My Pi。当前客户端不支持。
 <hr style="border: 0; height: 1px; background-color: #eee; margin: 20px 0;">
-<h2><strong>TamperCert: A Benchmark for Detecting Text Tampering in Degree Certificates（检测学位证书文本篡改的基准）</strong></h2>
-<h4>学位证书在大学录取、移民和招聘等高利害决策中至关重要；伪造证书可能帮助持证人通过审核。学位证书伪造日益普遍，且并非如许多人以为的那样容易识别：2024年香港大学商学院发现约30名硕士生使用伪造学历入学。相关检测研究较少，部分原因是公开基准稀缺。</h4>
-<h4>作者提出 TamperCert 基准，基于38所大学签发的400份真实学位证书构建。每份证书使用11种公开篡改方法修改持证人姓名，并经过4种后处理技术处理，生成超过20,000张伪造图像。研究评估了13种检测器、一个商用多模态大语言模型（MLLM）以及在 TamperCert 上训练的检测器。</h4>
-<h4><strong>核心发现：</strong>没有检测器能对所有篡改方法都可靠，因此有决心的伪造者仍可能逃避检测；商用 MLLM 漏检了大多数由通用生成模型制作的伪造证书；图像缩放、用相机拍摄等后处理会严重降低检测性能。</h4>
+本站仅限主流 Coding 客户端/CLI 使用，支持：Codex、Claude Code、OpenCode、Magpie、DeepSeek Harness、ZCode、Pi、Oh My Pi。当前客户端不支持。
 <hr style="border: 0; height: 1px; background-color: #eee; margin: 20px 0;">
-<h2><strong>MUNDO: a multiresolution generative framework for temporal downscaling（MUNDO：一种用于时间降尺度的多分辨率生成框架）</strong></h2>
-<h4 style="font-weight: normal;">动态系统常仅以粗时间分辨率被观测（如稀疏状态或时间聚合），细尺度轨迹难以解析；恢复这些轨迹需要概率模型，在捕捉未解析变异性的同时保持与观测一致。</h4>
-<h4 style="font-weight: normal;">MUNDO是面向一般线性观测算子的时间降尺度生成框架。其核心是零空间参数化：在单次网络评估中强制精确观测一致性，统一时间插值与时间分解；并利用反向马尔可夫学习将观测算子分解为连续粗化层级，每层仅建模相邻分辨率间丢失的自由度，以捕捉复杂多尺度动态。</h4>
-<h4 style="font-weight: normal;">在双尺度Lorenz-96、四个二维物理系统及欧洲多变量ERA5再分析数据上，针对时间插值与时间分解任务，MUNDO整体优于基于流的基线。单步MUNDO预测能力强；递归MUNDO通常提升时间真实性与集合校准，并改善离散度-技巧一致性和预测覆盖率。</h4>
+本站仅限主流 Coding 客户端/CLI 使用，支持：Codex、Claude Code、OpenCode、Magpie、DeepSeek Harness、ZCode、Pi、Oh My Pi。当前客户端不支持。
 <hr style="border: 0; height: 1px; background-color: #eee; margin: 20px 0;">
-<h2><strong>Joint Detection of Constructive Speech, Hate Speech and Agreement in Online Conversations（在线对话中建设性言论、仇恨言论与赞同的联合检测）</strong></h2>
-<h4><strong>摘要总结：</strong>在线仇恨言论持续增长，对群体和个人造成负面影响，并可能使用户退出在线交流与讨论。随着部分主流社交媒体平台减少内容审核，建设性言论成为对抗仇恨的替代策略。自动检测建设性与仇恨言论有助于监测其流行程度并理解在线互动动态。</h4>
-<h4>本研究收集并标注了一个大型英语和丹麦语社交媒体评论数据集，标注维度包括仇恨语气、建设性语气以及对父评论的赞同态度。作者微调多个多语言大语言模型对这三个维度进行分类，并比较了引入上下文与不引入上下文的模型架构。</h4>
-<h4><strong>核心结果：</strong>E5-large在引入上下文（平均F1为82%）和不引入上下文（平均F1为81.6%）的分类任务中均表现最佳，表明多语言大语言模型在跨语言、可扩展地检测仇恨言论与建设性言论方面具有潜力。</h4>
+本站仅限主流 Coding 客户端/CLI 使用，支持：Codex、Claude Code、OpenCode、Magpie、DeepSeek Harness、ZCode、Pi、Oh My Pi。当前客户端不支持。
 <hr style="border: 0; height: 1px; background-color: #eee; margin: 20px 0;">
-<h2><strong>Adaptive Electromagnetic Transient-level Digital Twins for Data Centers via In-Context Learning with LLMs（利用大语言模型上下文学习实现数据中心自适应电磁暂态级数字孪生）</strong></h2>
-<h4>AI负载快速增长显著提升数据中心功耗需求；动态负载分配等频繁运行与配置变化会诱发电磁暂态（EMT），其准确预测对数据中心可靠运行与维护至关重要。</h4>
-<h4>高保真EMT求解器广泛用于暂态分析，但计算成本高，限制大规模和多场景研究；数字孪生通过模拟物理系统行为实现快速预测，可替代昂贵的高保真仿真。</h4>
-<h4>现有数据驱动数字孪生缺乏自适应性，数据中心配置变化后难以泛化。为此，论文提出基于大语言模型上下文学习（ICL）的自适应EMT级数字孪生。</h4>
-<h4>核心方法：将EMT预测建模为参数不确定性下的系统辨识问题，构建基于GPT-2的框架，在推理阶段仅利用少量EMT轨迹样本适应未见过的数据中心配置，无需模型重训练。</h4>
-<h4>验证与结果：在三个代表性EMT场景中验证，并与三个非自适应基线数字孪生对比；结果表明该方法预测精度更高、对未见运行条件适应性更强，且相较传统高保真EMT仿真实现显著计算加速。</h4>
+本站仅限主流 Coding 客户端/CLI 使用，支持：Codex、Claude Code、OpenCode、Magpie、DeepSeek Harness、ZCode、Pi、Oh My Pi。当前客户端不支持。
 <hr style="border: 0; height: 1px; background-color: #eee; margin: 20px 0;">
-<h2><strong>Event-WAM: Learning to Act with Event-Derived Futures（Event-WAM：利用事件衍生未来进行动作学习）</strong></h2>
-<h4><strong>核心观点：</strong>世界动作模型（WAMs）利用未来视觉建模促进机器人动作学习，近期研究开始探索RGB预测之外的替代或补充目标。Event-WAM将事件衍生的视觉变化作为辅助未来监督，与RGB共同用于动作学习。</h4>
-<h4><strong>方法创新：</strong>Event-WAM从RGB演示中构建具有时间结构的事件表示，并使用冻结的预训练RGB视频VAE进行编码，无需训练事件专用VAE。通过联合RGB—Event潜在流匹配，提供面向外观和变化的两类监督，且推理时不需要事件观测或显式未来生成。</h4>
-<h4><strong>实验结果：</strong>在模拟基准中，标准条件下性能与基线相当；扰动条件下的鲁棒性收益依赖具体基准，其中包括在LIBERO-Plus上的提升。真实世界评估进一步表明，在标准和未见扰动条件下，操作成功率均有所提高。</h4>
-<h4><strong>关键发现：</strong>策略性能提升并不总是伴随更高的未来预测保真度，这表明面向变化的监督对动作学习具有潜在价值。</h4>
+本站仅限主流 Coding 客户端/CLI 使用，支持：Codex、Claude Code、OpenCode、Magpie、DeepSeek Harness、ZCode、Pi、Oh My Pi。当前客户端不支持。
 <hr style="border: 0; height: 1px; background-color: #eee; margin: 20px 0;">
-<h2><strong>DelayOPSD: On-Policy Self-Distillation from a Synchronous Teacher for Real-time Asynchronous Policies（DelayOPSD：面向实时异步策略的同步教师同策略自蒸馏）</strong></h2>
-<h4>基于流的视觉-语言-动作（VLA）策略因视觉语言骨干网络较大且需迭代去噪，推理延迟较高。异步执行通过在运行当前动作块时生成下一动作块来降低延迟，但新动作块依赖过期观测，延迟增大会导致性能下降。</h4>
-<h4>作者比较规划时与执行时观测所预测的动作，发现专家演示上二者差异很小，但在策略自身的延迟 rollout 上差异显著，失败回合中尤为明显。</h4>
-<h4>为此提出 DelayOPSD：在策略自身 rollout 上训练异步策略模仿其同步对应策略。同步教师由同一策略使用执行时观测得到，用于监督仅观察更早帧和仍在执行动作的延迟学生，并让学生在整个去噪过程中匹配教师。</h4>
-<h4>在 10 步延迟下，SmolVLA 仅用演示训练成功率为 70.2%，与朴素异步执行的 70.4% 相当；而用自身 rollout 训练可提升至 78.7%。在 LIBERO 与 Kinetix 上，DelayOPSD 取得对比方法中最高的平均成功率，且部署时无需额外模块；真实机器人上成功率由 46% 提升至 62%。</h4>
+本站仅限主流 Coding 客户端/CLI 使用，支持：Codex、Claude Code、OpenCode、Magpie、DeepSeek Harness、ZCode、Pi、Oh My Pi。当前客户端不支持。
 <hr style="border: 0; height: 1px; background-color: #eee; margin: 20px 0;">
-<h2><strong>Per-Attack Blocking Hides Catalog Vulnerability: A Weakest-Link Analysis of Tool Manifests（每次攻击阻断掩盖目录漏洞：工具清单的最弱环节分析）</strong></h2>
-<h4>论文指出，评估工具使用型智能体的运行时控制时，以“每次攻击阻断率”（per-attack blocking）为单位是错误的；真正关键的是整个工具目录/清单集合的目录脆弱性（catalog vulnerability），其安全性取决于最弱源策略。</h4>
-<h4>核心模型：若 M 个独立编写的策略各自以概率 p 出错，则目录中存在被接受的外泄路径的概率为 1-(1-p)^M，而 per-attack blocking 仍为 1-p；因此攻击级指标会掩盖随工具数量增长的系统性风险，组合本身并不提供保护。</h4>
-<h4>三类证据一致：在合成目录中经 ChainCaps 与 OpenAPPA 两个执行引擎测试，per-attack blocking 保持 92%，但目录脆弱性从 10 个工具时的 22% 升至 200 个工具时的 99%；15 个模型的编写试点显示真实错误按作者聚类，200 工具目录的有效独立决策约 5 个（95% 区间 3.4–9.2），而非 60 个。</h4>
-<h4>在 114 个真实 MCP 工具及专家规则上，模型自身清单阻断 89% 攻击，但 15 个目录中仍有 9 个开放；这符合“作者效应”模型，而不符合独立决策假设。</h4>
-<h4>结论与建议：评估应同时报告 per-attack blocking、目录脆弱性、测试的 sink 覆盖范围，以及有效独立决策数量，避免以单一攻击阻断率误判工具清单的整体安全性。</h4>
+本站仅限主流 Coding 客户端/CLI 使用，支持：Codex、Claude Code、OpenCode、Magpie、DeepSeek Harness、ZCode、Pi、Oh My Pi。当前客户端不支持。
 <hr style="border: 0; height: 1px; background-color: #eee; margin: 20px 0;">
-<h2><strong>Tornado4D: Physics-Guided 4D Gaussian Reconstruction of a Laboratory Tornado from Sparse One-Sided Videos（物理引导的稀疏单侧视频实验室龙卷风4D高斯重建）</strong></h2>
-<h4><strong>研究目标：</strong>针对实验室烟雾龙卷风，利用稀疏、单侧视频实现时间分辨的三维重建，以刻画龙卷风在空间和时间上的演化。</h4>
-<h4><strong>核心挑战：</strong>即使处于受控环境，重建仍严重欠约束：外观依赖视角、运动非刚性，且未观测体积对应多种可能几何结构。</h4>
-<h4><strong>方法贡献：</strong>提出 Tornado4D——一种物理引导的4D高斯框架。该方法利用实验舱几何信息引入旋转气流场先验，约束三维结构随时间演化，从而重建原本未观测到的结构。</h4>
-<h4><strong>评估结果：</strong>在留出相机视角上计算新视角合成精度以评估重建准确性；Tornado4D 显著优于逐帧3DGS和基于视频的4DGS。</h4></div>
+本站仅限主流 Coding 客户端/CLI 使用，支持：Codex、Claude Code、OpenCode、Magpie、DeepSeek Harness、ZCode、Pi、Oh My Pi。当前客户端不支持。
+<hr style="border: 0; height: 1px; background-color: #eee; margin: 20px 0;">
+本站仅限主流 Coding 客户端/CLI 使用，支持：Codex、Claude Code、OpenCode、Magpie、DeepSeek Harness、ZCode、Pi、Oh My Pi。当前客户端不支持。
+<hr style="border: 0; height: 1px; background-color: #eee; margin: 20px 0;">
+本站仅限主流 Coding 客户端/CLI 使用，支持：Codex、Claude Code、OpenCode、Magpie、DeepSeek Harness、ZCode、Pi、Oh My Pi。当前客户端不支持。
+<hr style="border: 0; height: 1px; background-color: #eee; margin: 20px 0;">
+本站仅限主流 Coding 客户端/CLI 使用，支持：Codex、Claude Code、OpenCode、Magpie、DeepSeek Harness、ZCode、Pi、Oh My Pi。当前客户端不支持。</div>
