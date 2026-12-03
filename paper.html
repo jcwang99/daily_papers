@@ -1,59 +1,132 @@
-<div id="news-summary-container" style="max-width: 800px; margin: 0 auto; padding: 20px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;">本站仅限主流 Coding 客户端/CLI 使用，支持：Codex、Claude Code、OpenCode、Magpie、DeepSeek Harness、ZCode、Pi、Oh My Pi。当前客户端不支持。
+<div id="news-summary-container" style="max-width: 800px; margin: 0 auto; padding: 20px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;"><h2><strong>BARE: Body-Aware Reflexive Evasion for Humanoid Robots（BARE：面向人形机器人的身体感知反射式避障）</strong></h2>
+<h4>面对快速逼近的动态障碍物，人形机器人可利用丰富的身体关节，通过局部调整受威胁部位实现快速闪避，相比大幅度全身移动，有望减少动作执行时间与所需空间。但局部动作也会改变质量分布或支撑条件，使快速避障与全身稳定难以兼顾。</h4>
+<h4>本文提出由人类运动先验引导的反射式避障框架 BARE。其风险引导运动适配器根据受威胁的身体部位，从经动作重定向的人类闪避动作库中选择参考动作，并依据碰撞紧迫程度调整动作时序，使机器人在潜在接触发生前到达闪避姿态。在适配后的参考动作与各连杆碰撞风险的共同引导下，反射式避障策略通过强化学习，协调身体局部调整与全身稳定控制。</h4>
+<h4>仿真与真实机器人实验表明，BARE 能够针对受威胁部位实施局部闪避，同时维持全身稳定，为人形机器人在动态环境中的安全运行提供支持。</h4>
 <hr style="border: 0; height: 1px; background-color: #eee; margin: 20px 0;">
-本站仅限主流 Coding 客户端/CLI 使用，支持：Codex、Claude Code、OpenCode、Magpie、DeepSeek Harness、ZCode、Pi、Oh My Pi。当前客户端不支持。
+<h2><strong>Know the Design, Pick the Attack: Sentence-Keyed Watermarks for LLMs（了解设计，选择攻击：面向大语言模型的句子密钥水印）</strong></h2>
+<h4>文本水印可帮助大语言模型提供方识别模型生成的内容，为学术诚信、打击虚假信息和监管提供来源依据。但公开水印设计也可能帮助攻击者选择攻击方式：通过改写文本消除水印，或学习水印规律并将其伪造到非该模型生成的文本中。</h4>
+<h4>本文研究了根据公开设计灵活选择攻击方式的攻击者：对难以学习的水印实施擦除，对能够抵抗改写的水印实施伪造。实验表明，所有参与比较的现有水印方案均无法抵御这种攻击策略。</h4>
+<h4>为此，作者提出 KeyedLex，利用前一句的语法结构确定秘密密钥。该结构在改写中变化较小，且检测器无需精确恢复密钥。在两个测试模型上，KeyedLex 均优于所有对比方案：其水印信号损失约为一半，而最佳对比方案损失约三分之二；同时，相较于已有最佳水印方案，不会额外损害文本质量。</h4>
 <hr style="border: 0; height: 1px; background-color: #eee; margin: 20px 0;">
-本站仅限主流 Coding 客户端/CLI 使用，支持：Codex、Claude Code、OpenCode、Magpie、DeepSeek Harness、ZCode、Pi、Oh My Pi。当前客户端不支持。
+<h2><strong>Rethinking Unsupervised Cross-Modal Homography Estimation: Spatially Aware Representations and Geometric Consistency Learning（重新思考无监督跨模态单应性估计：空间感知表征与几何一致性学习）</strong></h2>
+<h4>跨模态图像的外观差异会掩盖共享几何结构，使无监督单应性估计面临挑战。本文提出无需跨模态变换标签的GeoCo框架，将模态转换与单应性估计分离，并通过空间感知表征和几何一致性约束提升配准精度。</h4>
+<h4>GeoCo的估计器RVHomo融合冻结视觉基础模型的层次特征与局部卷积神经网络特征，同时捕捉结构上下文和空间细节；两项几何一致性约束分别促使模态转换保持原有几何结构，并确保单应性预测在合成几何变换下保持一致。</h4>
+<h4>为降低计算开销，研究通过两阶段渐进蒸馏构建轻量化模型GeoCo-D：先训练无需模态转换即可完成跨模态匹配的中间模型，再将预测与特征知识传递给学生模型RVHomo-D，从而免去在线提取视觉基础模型特征的过程。</h4>
+<h4>在GoogleMap、OPT-SAR、FSD和VIS-IR四个数据集上，GeoCo相较各数据集表现最佳的基线，将平均角点误差降低17.4%—46.7%。GeoCo-D同样优于所有对比基线，且相较完整GeoCo教师模型，参数量减少98.5%，浮点运算量减少70.4%，兼顾配准精度与计算效率。</h4>
 <hr style="border: 0; height: 1px; background-color: #eee; margin: 20px 0;">
-本站仅限主流 Coding 客户端/CLI 使用，支持：Codex、Claude Code、OpenCode、Magpie、DeepSeek Harness、ZCode、Pi、Oh My Pi。当前客户端不支持。
+<h2><strong>LiteCalib: Fast, Model-Agnostic Single-View Camera Calibration（LiteCalib：快速、与模型无关的单视图相机标定）</strong></h2>
+<h4>现有基于学习的单图像相机标定方法通常预测稠密的逐像素场，再据此拟合特定相机模型。本文证明，仅预测稀疏的中间表示也足以实现高精度标定，从而显著提升方法速度，同时保持甚至提高标定效果。研究还结合现有数据集，并新增包含<strong>9,891</strong>张公开全景图像的 CommonsPano 数据集，以扩大训练数据规模。实验从直接相机标定精度，以及相对位姿估计、运动恢复结构（SfM）和三维重建等下游三维视觉任务进行全面评估。结果表明，该方法相比以往最先进方法不仅速度更快，而且精度更高。代码和数据集见：<a href="https://kocurvik.github.io/litecalib">https://kocurvik.github.io/litecalib</a></h4>
 <hr style="border: 0; height: 1px; background-color: #eee; margin: 20px 0;">
-本站仅限主流 Coding 客户端/CLI 使用，支持：Codex、Claude Code、OpenCode、Magpie、DeepSeek Harness、ZCode、Pi、Oh My Pi。当前客户端不支持。
+<h2><strong>Wi-Fi Enabled Edge Intelligence Framework for Smart City Traffic Monitoring using Low-Power IoT Cameras（基于低功耗物联网摄像头的智慧城市交通监测 Wi-Fi 边缘智能框架）</strong></h2>
+<h4>本文提出一种基于 Wi-Fi 的本地边缘 AI 框架，将低功耗物联网摄像头连接至客户端，或将推理任务卸载至 NVIDIA Jetson Nano，以实现无需 5G 或有线网络的交通图像分类。评估结果表明，摄像头本地处理仅适用于轻量模型和较低帧率；卸载至 GPU 则能让较复杂模型也实现近实时处理。研究证明，基于 Wi-Fi 的低成本边缘 AI 部署可满足城市交通监测对低延迟的需求。</h4>
 <hr style="border: 0; height: 1px; background-color: #eee; margin: 20px 0;">
-本站仅限主流 Coding 客户端/CLI 使用，支持：Codex、Claude Code、OpenCode、Magpie、DeepSeek Harness、ZCode、Pi、Oh My Pi。当前客户端不支持。
+<h2><strong>Reinforcement Building: Toward Self-Improving Harnesses for Defensive Software Security Agents（强化构建：迈向可自我改进的防御性软件安全智能体框架）</strong></h2>
+<h4>研究背景：大语言模型智能体已能在较少人工干预下发现并利用真实软件漏洞，进一步加剧攻防不对称：攻击者只需找到一个被忽视的漏洞，防御者却必须及时发现并修复潜在漏洞。现有多智能体框架通常针对特定模型版本优化，迁移至其他模型后可能收益下降，甚至性能退化；随着模型快速迭代，逐代手工重建框架难以持续。</h4>
+<h4>核心方法：论文提出强化构建（Reinforcement Building，RB），为指定模型自动构建并迭代优化防御智能体框架。每轮在训练漏洞上运行当前框架，通过实际执行评估每个补丁，再由优化器模型调整智能体、工具、任务委派关系与记忆；只有严格提升验证表现的修改才会被保留，整个过程无需更新模型权重。</h4>
+<h4>主要结果：在三个独立测试基准上，RB使两个开放权重模型的漏洞修复成功率较基础框架相对提升58%至750%，绝对提升8.5至36.1个百分点。在SEC-bench上，两个模型均比当前最先进的漏洞修复框架构建方法ContraFix相对提升21%。使用相同训练数据时，Gemma-4-31B通过RB达到同等成功率所需的训练回合数仅为可验证奖励强化学习（RLVR）的约1/7.4。</h4>
+<h4>核心观点：自动优化智能体框架本身，可在不修改模型权重的情况下显著提升漏洞修复能力，为适配快速迭代的模型提供更高效、可持续的防御能力改进路径。</h4>
 <hr style="border: 0; height: 1px; background-color: #eee; margin: 20px 0;">
-本站仅限主流 Coding 客户端/CLI 使用，支持：Codex、Claude Code、OpenCode、Magpie、DeepSeek Harness、ZCode、Pi、Oh My Pi。当前客户端不支持。
+<h2><strong>TaRo: Temporal Reuse of Top-Ranked KV Cache Entries for Efficient Streaming Video-Language Models（TaRo：通过时序复用高排名KV缓存条目提升流式视频语言模型效率）</strong></h2>
+<h4>研究背景：选择性注意力可减少流式视频语言模型使用的键值（KV）缓存条目，但筛选过程仍可能反复搜索不断增长的历史记录。因此，流式推理效率既取决于实际延迟，也取决于延迟随历史长度增长的速度。</h4>
+<h4>核心方法：TaRo是一种无需训练的方法，在保留完整KV历史的同时，跨帧复用对应视觉词元位置的KV候选池。当前查询对候选池条目及当前帧中符合因果约束的键重新评分，选取排名前k的条目参与注意力计算。当查询相似度低于阈值，或候选池达到使用时限时，通过搜索完整历史刷新候选池，从而减少重复全历史搜索的开销。</h4>
+<h4>实验结果：在两个模型及OVO-Bench、StreamingBench的部分数据集上，TaRo相较ReKV实现了1.37至3.58倍的LLM预填充阶段加速，准确率变化介于下降4.60至提升6.59个百分点之间。与精确Top-k方法相比，TaRo的延迟随KV历史增长的幅度更小，体现出处理长历史流式视频的效率优势。</h4>
 <hr style="border: 0; height: 1px; background-color: #eee; margin: 20px 0;">
-本站仅限主流 Coding 客户端/CLI 使用，支持：Codex、Claude Code、OpenCode、Magpie、DeepSeek Harness、ZCode、Pi、Oh My Pi。当前客户端不支持。
+<h2><strong>Linear Probes Can Guide: Training-Free Control of Representation Generators（线性探针可用于引导：表征生成模型的免训练控制）</strong></h2>
+<h4>表征空间生成模型（如表征自编码器 RAE）通常利用预训练视觉基础模型（VFM）加速训练、提升生成样本的保真度。本文进一步指出，视觉基础模型的表征空间具有丰富且高度有序的语义结构，可通过线性探针读取，为无需额外训练的生成控制提供基础。</h4>
+<h4>核心发现是：根据期望的线性性质，在任意噪声水平下，将面向干净表征的线性探针应用于理想去噪器的预测，均可精确得到探针得分的后验均值。作者将这一机制称为“语义均值空间”（Semantic Mean-Space），由此将语义引导转化为贝叶斯线性逆问题，无需在训练阶段引入条件信息。</h4>
+<h4>基于这一理论，作者提出统一的语义均值空间线性引导框架 LiSM，并开发和适配多种求解器，根据其如何估计探针空间的不确定性、如何将校正量传播至表征空间进行分析。此外，作者提出 Fit-Path 求解器，以实现更强的全局与局部控制。</h4>
+<h4>在类别、属性、前景和关键点四类控制任务中，LiSM 方法展现出有效且轻量的控制能力，其中 Fit-Path 尤为突出，整体优于噪声感知引导与像素空间引导方法。</h4>
 <hr style="border: 0; height: 1px; background-color: #eee; margin: 20px 0;">
-本站仅限主流 Coding 客户端/CLI 使用，支持：Codex、Claude Code、OpenCode、Magpie、DeepSeek Harness、ZCode、Pi、Oh My Pi。当前客户端不支持。
+<h2><strong>Recovering What Matters, Transferring Only What Is Reliable: Toward Precise Reference-Based Super-Resolution（恢复关键信息，仅迁移可靠内容：迈向精准的参考图像超分辨率重建）</strong></h2>
+<h4>参考图像超分辨率重建（RefSR）利用高质量参考图像补全缺失细节，但面临两大挑战：视觉上逼真的细节未必忠实还原文字、编码及身份特征等参考信息；即使准确读取参考内容，全局语义相关也不代表局部对应可靠，仍可能迁移错误信息。</h4>
+<h4>为此，论文提出参考感知生成框架 PreciseRef，兼顾内容保真与迁移可靠性。其核心是不对称双路注意力（ATA），让目标图像与参考图像的令牌在统一注意力空间中直接交互，同时保留参考图像自身形状，无需显式图像对齐即可提取细粒度参考信息。双尺度参考门控（DRG）进一步结合语义相关性门控（SRG）与双向一致性门控（BCG），分别过滤全局无关内容、抑制不可靠的局部对应。</h4>
+<h4>论文还构建了 VeriRef 基准，评估依赖参考图像的内容能否被精确恢复，以及模型对不匹配参考图像的鲁棒性。实验中，PreciseRef 的字符准确率达到 85.6%，编码精确解码率达到 76.3%，现有方法对应指标仅为 17.4% 和 0%；同时，该方法有效抑制错误参考信息迁移，并在 CUFED5 和 WR-SR 数据集上取得最先进的感知质量。</h4>
 <hr style="border: 0; height: 1px; background-color: #eee; margin: 20px 0;">
-本站仅限主流 Coding 客户端/CLI 使用，支持：Codex、Claude Code、OpenCode、Magpie、DeepSeek Harness、ZCode、Pi、Oh My Pi。当前客户端不支持。
+<h2><strong>Economic World Model（经济世界模型）</strong></h2>
+<h4>本文提出经济世界模型（EWM），即智能体对经济系统运行机制的内部表征，使其能够在资源约束下进行反事实模拟与决策。研究构建了连接智能体行为模拟、经济转移规律学习和系统评估的框架，并结合微观家庭数据与宏观经济数据，将个体决策与总体经济动态联系起来。初步结果显示，模拟与实际家庭消费分布重合度达94.9%，模型能够较好追踪实际GDP等宏观指标，也再现了政府借款对消费的短期影响。在疫情冲击的模拟规划中，使用EWM的LLM智能体比直接由LLM决策实现了高10.29%的GDP。研究将此模型视为起点，期待经济学与人工智能领域合作，进一步提升经济动态模拟能力，并探索有助于改善决策、造福社会的新机制。</h4>
 <hr style="border: 0; height: 1px; background-color: #eee; margin: 20px 0;">
-本站仅限主流 Coding 客户端/CLI 使用，支持：Codex、Claude Code、OpenCode、Magpie、DeepSeek Harness、ZCode、Pi、Oh My Pi。当前客户端不支持。
+<h2><strong>Self-Supervised On-Policy Distillation for Omni-Modal Video Captioning（面向全模态视频描述的自监督同策略蒸馏）</strong></h2>
+<h4>视频描述的准确性能够直接反映视频大语言模型对音视频内容的理解与依据输入生成内容的能力。现有方法通常依赖昂贵的人工标注或更强的外部教师模型，限制了规模化应用。本文探索利用模型自身已有的能力，通过自监督提升视频描述质量。</h4>
+<h4>研究基于两种不对称性：一是任务不对称，开放式视频描述需要全面感知，而问答能够聚焦特定维度；二是信息不对称，同一模型在获得更丰富的上下文或更高保真的音视频输入时，推理更加可靠。</h4>
+<h4>作者提出SODA（通过双流审核实现的自监督同策略蒸馏）框架：学生模型首先基于较低输入预算生成初始描述，再通过双流审核进行自我检查，其中描述问答流识别事实错误，视频问答流发现遗漏内容。随后，使用更高输入预算的教师模型依据汇总的修订问答信息重写描述，并将优化后的结果蒸馏回学生模型。</h4>
+<h4>实验表明，SODA仅围绕视频描述目标进行训练，即可提升描述与音视频内容的一致性、减少幻觉，同时在通用视频理解任务上保持竞争力，展示了无需依赖外部强教师即可实现模型自我改进的潜力。</h4>
 <hr style="border: 0; height: 1px; background-color: #eee; margin: 20px 0;">
-本站仅限主流 Coding 客户端/CLI 使用，支持：Codex、Claude Code、OpenCode、Magpie、DeepSeek Harness、ZCode、Pi、Oh My Pi。当前客户端不支持。
+<h2><strong>SPGSR: A Small Pixel-Space Generator for One-Step Super-Resolution（SPGSR：用于单步超分辨率的小型像素空间生成器）</strong></h2>
+<h4>单步超分辨率中的纯视觉模型直接从低分辨率图像提取语义线索，并保持其与待恢复结构的空间对齐，但现有高质量方法的生成器参数量可达14亿。本文提出纯视觉框架SPGSR，利用低分辨率图像已有的结构信息，以更小的生成器实现高质量重建：通过冻结的DINOv2引导预测，学习并叠加RGB校正，再由轻量模块进行局部细化。</h4>
+<h4>在三个基准测试中，SPGSR的PSNR、SSIM均高于领先的纯视觉超分辨率方法VOSR，LPIPS、DISTS则更低，同时可与基于文本生成图像模型的超分辨率方法取得具有竞争力的重建质量。其生成器仅含3180万参数，规模为VOSR-0.5B的6.5%；训练所用高分辨率图像像素总量仅为VOSR生成器训练与蒸馏所用总量的0.60%。生成512×512图像时，SPGSR的GPU处理流水线速度分别达到VOSR-0.5B和VOSR-1.4B的2.80倍与3.35倍，表明充分利用低分辨率图像的结构信息，可显著降低单步超分辨率的模型规模、训练数据需求和推理开销。</h4>
 <hr style="border: 0; height: 1px; background-color: #eee; margin: 20px 0;">
-本站仅限主流 Coding 客户端/CLI 使用，支持：Codex、Claude Code、OpenCode、Magpie、DeepSeek Harness、ZCode、Pi、Oh My Pi。当前客户端不支持。
+<h2><strong>Branch and Consolidate: A Unified Recipe for Multi-Teacher On-Policy Distillation（分支与整合：多教师同策略蒸馏的统一方案）</strong></h2>
+<h4>从同一模型检查点出发进行后训练的专家模型能够形成互补能力，多教师同策略蒸馏（MOPD）可将这些能力整合到单一模型中。然而，当专家模型显著偏离初始检查点时，现有权重合并及MOPD方法的整合效果不足，而以往研究主要关注偏离较小的专家模型。</h4>
+<h4>本文提出一套面向多模态MOPD的统一方案，将多个专家的能力整合回其共同源模型。方案涵盖初始化、数据选择、教师间监督信号的均衡以及原有能力保留，并通过针对性精炼，进一步提升整合后仍落后于相应专家的能力。</h4>
+<h4>在包含六个专家模型的工业场景中，整合后的学生模型在各领域均接近相应专家，并超越感知专家；其保留了专家平均性能增益的97.0%，高于IM-MOPD的79.8%。在基于Qwen3-4B的完全开放五领域实验中，整合后保留的平均增益为95.7%，精炼后进一步达到97.5%，同样超过IM-MOPD的94.1%。研究还通过机制消融与训练动态分析，为诊断能力整合不充分的问题提供实践指导。代码将公开。</h4>
 <hr style="border: 0; height: 1px; background-color: #eee; margin: 20px 0;">
-本站仅限主流 Coding 客户端/CLI 使用，支持：Codex、Claude Code、OpenCode、Magpie、DeepSeek Harness、ZCode、Pi、Oh My Pi。当前客户端不支持。
+<h2><strong>Lecture Capture as a Classroom Sensor: Automated Attendance and Participation from Existing Recordings in an MBA Course（将课堂录制作为教室传感器：基于MBA课程现有录像自动识别出勤与课堂参与）</strong></h2>
+<h4>研究利用一门MBA课程的5节课堂录像（58名学生），开发了自动化流程，通过摄像画面识别人脸、结合课堂名单转录语音，并利用教师点名与学生应答建立声纹，从而识别学生并统计出勤和发言。1080p画面中，1,393次人脸识别没有确认错误；在更常见的576p画面下，设置3秒出现规则后，5节课共出现3次确认错误（估计错误率约2%）。系统至少在一节课中识别出58名学生中的55名，但摄像头只拍到全班11%—33%的时间，因此可以确认谁曾出席，却不能据此判定谁缺席。每名学生抽取3帧即可找到完整扫描所识别学生的79%—86%，耗时44—61秒。声纹在留出测试中均正确识别说话学生；仅凭视线、口型、位置或画面大小等视觉线索，则难以从镜头中的多人中判断发言者。核心流程在一台笔记本电脑上每节课约需10分钟，主要耗时在语音转录。研究同时指出，实际课堂录制的数据质量问题及相关基础设施仍是弥补系统局限的关键。</h4>
 <hr style="border: 0; height: 1px; background-color: #eee; margin: 20px 0;">
-本站仅限主流 Coding 客户端/CLI 使用，支持：Codex、Claude Code、OpenCode、Magpie、DeepSeek Harness、ZCode、Pi、Oh My Pi。当前客户端不支持。
+<h2><strong>GREMLIN: Generating Random Environments for Meta-Learning with Interacting Networks（GREMLIN：通过交互网络生成用于元学习的随机环境）</strong></h2>
+<h4>本文探讨随机参数化的神经网络环境能否提供有效经验，用于学习强化学习算法。研究基于 DiscoRL 的规则发现框架，以16个选定的神经网络环境替代人工设计的训练游戏；每个环境结合有界向量动态、随机的策略型奖励及独立的结果奖励。</h4>
+<h4>经过2.248亿次智能体与环境交互后，研究者冻结教师模型，并训练全新的智能体进行评估。DQN 在大多数生成游戏和人工设计游戏中的表现均优于 GREMLIN；但 GREMLIN 在全部26个游戏中均超过未经训练的教师模型，表明生成环境中的经验能够改进学习规则。延长元训练能否使该方法学得具有竞争力的规则，仍有待验证。</h4>
 <hr style="border: 0; height: 1px; background-color: #eee; margin: 20px 0;">
-本站仅限主流 Coding 客户端/CLI 使用，支持：Codex、Claude Code、OpenCode、Magpie、DeepSeek Harness、ZCode、Pi、Oh My Pi。当前客户端不支持。
+<h2><strong>CriticJEPA: World Models Are Better Critics Than Optimizers（CriticJEPA：世界模型更擅长评估，而非优化）</strong></h2>
+<h4>视觉世界模型通过预测动作结果，支持面向目标的规划。但基于梯度的规划器在持续优化动作时，可能利用模型的预测误差，使预测目标代价不断降低，却无法继续改善实际执行效果。研究表明，比较候选方案需要有效的相对评分，而优化方案还需要可靠的更新方向：冻结的层次化世界模型能够有效评估面向目标生成的候选方案，但对长时间梯度搜索产生的方案，其排序可能失去参考价值。</h4>
+<h4>基于这一发现，作者提出 CriticJEPA：利用无奖励轨迹学习目标条件流模型以生成候选方案，并在每个层级通过冻结世界模型的前向推演筛选方案。仅凭前向筛选即可构成完整规划器，也可在筛选前通过短程、带锚定约束的更新进一步改进候选方案。在视觉导航与操作任务中，CriticJEPA 以显著更低的规划计算开销提高成功率；同一套设置还能迁移至独立训练的模型、不同层级深度及未见任务，全程无需更新世界模型权重。</h4>
 <hr style="border: 0; height: 1px; background-color: #eee; margin: 20px 0;">
-本站仅限主流 Coding 客户端/CLI 使用，支持：Codex、Claude Code、OpenCode、Magpie、DeepSeek Harness、ZCode、Pi、Oh My Pi。当前客户端不支持。
+<h2><strong>Are We Rewarding the Wrong Module? Module-Specific Policy Optimization for Multimodal Reinforcement Learning（我们是否奖励了错误的模块？面向多模态强化学习的模块专属策略优化）</strong></h2>
+<h4>基于组相对策略优化（GRPO）的可验证奖励强化学习（RLVR）已广泛用于提升多模态大语言模型的推理能力，但现有方法存在“模块级信用分配纠缠”：即使视觉感知是否正确与最终答案是否正确并不一致，视觉编码器、投影器和语言模型仍使用相同的优势信号进行联合优化，导致各模块难以获得有针对性的训练反馈。</h4>
+<h4>为此，论文提出模块专属策略优化（MSPO），为不同模块分别提供感知学习信号与结果学习信号。该方法通过包含视觉信息辅助问题的“感知检查清单”评估感知能力，并构建置信度感知奖励（CaPR）：根据清单准确率是否达到阈值确定奖励方向，利用潜在感知准确率的 Beta 分布后验置信度调节奖励幅度。随后，对该奖励进行组内相对归一化，并结合主任务成功率缩放，得到用于更新视觉编码器的优势信号；投影器和语言模型则继续采用基于最终结果的 GRPO 更新。</h4>
+<h4>在七个数学与通用推理基准上的实验表明，MSPO 在 3B 和 7B 两种参数规模下，平均表现均优于现有强化学习微调模型。核心观点是：多模态强化学习应根据模块职责分配奖励与优化信号，使视觉感知和最终答案生成分别获得适配的训练指导。</h4>
 <hr style="border: 0; height: 1px; background-color: #eee; margin: 20px 0;">
-本站仅限主流 Coding 客户端/CLI 使用，支持：Codex、Claude Code、OpenCode、Magpie、DeepSeek Harness、ZCode、Pi、Oh My Pi。当前客户端不支持。
+<h2><strong>Beyond Decoupled Decisions: Jointly Learning Label Extension and Column Selection in Column Generation for Vehicle Routing（超越解耦决策：车辆路径列生成中标签扩展与列选择的联合学习）</strong></h2>
+<h4>列生成是求解大规模车辆路径优化问题的有效框架，通过迭代求解主问题和定价子问题避免穷举，但其效率受到两个相互关联的瓶颈制约：基于标签算法的定价过程耗费大量计算探索标签，并生成许多冗余候选列；其中只有少量具有互补性的列能显著改善主问题。</h4>
+<h4>本文将标签扩展顺序与列选择建模为同一马尔可夫决策过程中的两个序贯决策，提出两阶段离线Q学习框架Coupled-CG。该方法利用现有列生成求解器预先采集的丰富轨迹进行训练，无需在训练期间在线求解列生成问题。框架采用分阶段保守正则化，结合感知数据支持范围的价值学习来优化标签扩展顺序、以列间关系为条件评估新增列的边际价值，并通过耦合贝尔曼更新，在两个决策阶段及相邻列生成迭代之间传递价值。</h4>
+<h4>在公开的带时间窗容量约束车辆路径问题（CVRPTW）基准上，Coupled-CG显著减少了标签处理工作量和列生成的端到端运行时间。消融实验验证了联合学习两类决策带来的额外收益，实例分析进一步揭示了最能从该方法中获益的问题结构特征。</h4>
 <hr style="border: 0; height: 1px; background-color: #eee; margin: 20px 0;">
-本站仅限主流 Coding 客户端/CLI 使用，支持：Codex、Claude Code、OpenCode、Magpie、DeepSeek Harness、ZCode、Pi、Oh My Pi。当前客户端不支持。
+<h2><strong>A Single Pass Captures the Gain of Document Assessment in Retrieval-Augmented Generation（单轮评估即可实现检索增强生成中文档评估的收益）</strong></h2>
+<h4>检索增强生成（RAG）通常仅向大语言模型提供少量检索文档，过时或误导性内容可能挤占有效证据。文档评估通过在生成前对候选文档打分来改善证据筛选，但现有方法常引入重复判断、专门评估角色等机制，增加模型调用成本。</h4>
+<h4>本研究在固定问题、候选文档池、答案生成器和上下文预算的统一条件下，使用五个开放权重的大语言模型，在涉及信息冲突、实体歧义及开放域问答的任务中比较不同评估方案。结果表明：单轮文档评估（如对每篇文档进行一次相关性判断）即可获得文档评估带来的收益；重复判断、增加角色及答案投票会成倍增加调用次数，却无法稳定带来额外提升。</h4>
+<h4>收益主要来自对进入上下文的文档的筛选，且在上下文预算紧张时通常更为明显。针对缺乏答案标签的新检索场景，研究提出基于评分熵的预试方法，用于推荐优先验证的评估方案；在两个留出基准上，该方法均推荐了准确率最高或与其近乎持平的方案。</h4>
 <hr style="border: 0; height: 1px; background-color: #eee; margin: 20px 0;">
-本站仅限主流 Coding 客户端/CLI 使用，支持：Codex、Claude Code、OpenCode、Magpie、DeepSeek Harness、ZCode、Pi、Oh My Pi。当前客户端不支持。
+<h2><strong>Towards 360° Embodied UAV Tracking Without Turning（迈向无需转向的360°具身无人机跟踪）</strong></h2>
+<h4>传统具身无人机跟踪依赖前视摄像头，为避免目标离开视野，需要不断调整机头朝向。本文探索利用全球面感知，在无需主动调整机头朝向的情况下持续跟踪指定目标，将目标可见性与航向控制解耦。</h4>
+<h4>研究构建了仿真基准360UAV-ETrack，包含2,652条序列、超过173万组同步观测、8类跟踪任务，以及150个独立留出的闭环测试场景。同时提出全景视觉—语言—动作框架360UAV-TVLA，融合持续视觉指代（PVR）、压缩时序记忆（CTM）和几何对齐轨迹监督（GTS），分别支持目标实例识别、运动推理与三维控制。</h4>
+<h4>实验表明，该框架在两种VLA骨干模型上均优于标准微调：π₀的归一化平均跟踪帧数由22.56%提升至35.28%，π₀.₅由25.68%提升至33.64%。研究同时揭示，离线模仿准确率与闭环跟踪可靠性之间存在显著差距，为评估和改进真实交互中的持续跟踪能力提供了具有挑战性的研究基准。</h4>
 <hr style="border: 0; height: 1px; background-color: #eee; margin: 20px 0;">
-本站仅限主流 Coding 客户端/CLI 使用，支持：Codex、Claude Code、OpenCode、Magpie、DeepSeek Harness、ZCode、Pi、Oh My Pi。当前客户端不支持。
+<h2><strong>UPP-Gauss: Ultrasound Propagation Physics-informed Gaussian Splatting for B-mode Novel-View Synthesis（UPP-Gauss：融合超声传播物理的高斯泼溅方法，用于B模式超声新视角合成）</strong></h2>
+<h4>准确合成新视角下的B模式超声图像，需要建模声波在组织中的传播过程，以及探头位姿变化引起的图像外观差异。本文提出UPP-Gauss，将声学相互作用融入显式高斯表示：根据探头位姿和声束传播方向，对三个三维高斯场进行采样以构建声学映射，再依据超声传播规律融合这些映射，生成B模式图像。在三个声学特性各异的数据集上，该方法均取得最佳重建质量，并保持高效渲染；相较各数据集上的最优基线，峰值信噪比（PSNR）平均提升1.43 dB。结果表明，显式建模超声传播的高斯表示能够实现准确、高效的B模式超声新视角合成。</h4>
 <hr style="border: 0; height: 1px; background-color: #eee; margin: 20px 0;">
-本站仅限主流 Coding 客户端/CLI 使用，支持：Codex、Claude Code、OpenCode、Magpie、DeepSeek Harness、ZCode、Pi、Oh My Pi。当前客户端不支持。
+<h2><strong>Learning Video Exposure Correction:Large-Scale Real-World Dataset and Method（学习视频曝光校正：大规模真实世界数据集与方法）</strong></h2>
+<h4>针对视频曝光校正研究受限于缺乏大规模配对数据、逐帧处理易产生闪烁和时序不连贯的问题，本文提出一个真实场景视频数据集及相应方法。数据集包含通过双摄像头与分光器同步采集的3.6万组空间对齐帧对，覆盖欠曝和过曝场景。基于该数据集，作者构建端到端双流 Retinex 框架，通过曝光感知的时序建模联合处理欠曝与过曝，并利用频谱信息和反向注意力提升帧间对齐与融合效果，最终生成时序一致的校正视频。实验和用户研究表明，该数据集具有重要价值，所提方法效果显著。</h4>
 <hr style="border: 0; height: 1px; background-color: #eee; margin: 20px 0;">
-本站仅限主流 Coding 客户端/CLI 使用，支持：Codex、Claude Code、OpenCode、Magpie、DeepSeek Harness、ZCode、Pi、Oh My Pi。当前客户端不支持。
+<h2><strong>Load Balancing Neurons: Firing-Rate Control Sustains Plasticity in Continual Learning（平衡神经元负载：放电率控制维持持续学习中的可塑性）</strong></h2>
+<h4>持续学习中，部分神经元会逐渐失活，另一些则持续高频放电，导致网络可塑性下降、适应新数据的能力受限。研究发现，ReLU 神经元的放电率可用于识别这两类问题，并据此提出一种轻量级负载均衡机制，通过调整单个神经元的阈值，将放电率维持在目标范围内。在持续学习图像分类任务中，该方法能够解释不同技术的可塑性差异，且效果达到或优于定期重置神经元的方法；在 Atari 强化学习任务中，也提升了 Rainbow DQN 的表现。</h4>
 <hr style="border: 0; height: 1px; background-color: #eee; margin: 20px 0;">
-本站仅限主流 Coding 客户端/CLI 使用，支持：Codex、Claude Code、OpenCode、Magpie、DeepSeek Harness、ZCode、Pi、Oh My Pi。当前客户端不支持。
+<h2><strong>Contrastive Proxy Forests: Completeness-Preserving Proxy Learning from Multimodal Records（对比代理森林：从多模态记录中学习保持完备性的代理变量）</strong></h2>
+<h4>近端因果推断通过结局侧与治疗侧的两个代理变量消除未测量混杂的影响，要求代理变量满足排除限制与完备性，即能够反映混杂因素的全部信息。传统方法通常从结构化表格中人工挑选少量变量，难以利用临床笔记、生理波形等多模态记录中的丰富信息；而主成分分析（PCA）等通用降维方法可能保留模态特有的风格差异，损害完备性。</h4>
+<h4>本文提出对比代理森林（CPF）：在近端条件成立时，给定协变量后，混杂因素是治疗侧与结局侧模态之间唯一的联系，因此学习两者的共享信息能够提取混杂信息，并过滤模态特有的风格差异。CPF利用独立的无标签样本，在给定协变量的条件下对两种模态进行对比学习，生成两个代理变量，再将其输入近端因果森林。该对比学习目标具有精确闭式解，即岭典型相关分析。</h4>
+<h4>理论上，CPF严格保持排除限制，并在论文明确刻画的条件下，使学习到的代理变量继承原始记录的完备性。实验表明，当模态特有的风格差异较强时，CPF相较于PCA代理变量将条件因果效应的估计误差降低10%—22%；在MIMIC-IV数据集上，CPF是唯一使华法林对卒中影响的点估计落入随机试验结果范围内的方法。</h4>
 <hr style="border: 0; height: 1px; background-color: #eee; margin: 20px 0;">
-本站仅限主流 Coding 客户端/CLI 使用，支持：Codex、Claude Code、OpenCode、Magpie、DeepSeek Harness、ZCode、Pi、Oh My Pi。当前客户端不支持。
+<h2><strong>Can LLM Judges Catch Unsafe Clinical Actions? A Fault-Injection Study（大语言模型评判者能否识别不安全的临床操作？一项故障注入研究）</strong></h2>
+<h4>本研究探讨大语言模型能否可靠识别临床AI智能体的危险操作，尤其是在智能体表面上已成功完成任务的情况下。研究基于MedAgentBench，在经验证的正确操作轨迹中注入8类临床错误，构建416条错误轨迹，并评估6个开放权重模型。通过逐一比较错误轨迹及其正确版本，研究区分了模型真正识别错误的能力与单纯增加不安全判定的倾向。</h4>
+<h4>核心发现是：临床证据的可见性决定评判可靠性。仅查看最终回答时，模型无法识别未改变回答内容的操作错误，还会将56%的正确轨迹误判为不安全。提供完整操作轨迹后，安全与不安全操作的区分得分达到0.75；提供电子健康记录（EHR）的实际响应，可使区分能力提升0.39。加入智能体的推理过程并未改善整体表现，反而使临床数值误报的检出能力下降0.18，而这类错误也是最难识别的。</h4>
+<h4>医学专用模型MedGemma的表现逊于通用模型，且是唯一漏检潜在危险药物过量的评判模型。基准原有评分器则接受了全部38条故意跳过实验室检查的轨迹。将大语言模型评判与基于完整EHR记录的规则检查器结合，可检出97%的注入错误。研究表明，可靠的临床安全评估需要充分的临床证据，并结合规则核查；仅依赖最终回答、推理文本或医学专用模型均不足以保障安全。</h4>
 <hr style="border: 0; height: 1px; background-color: #eee; margin: 20px 0;">
-本站仅限主流 Coding 客户端/CLI 使用，支持：Codex、Claude Code、OpenCode、Magpie、DeepSeek Harness、ZCode、Pi、Oh My Pi。当前客户端不支持。
+<h2><strong>When Skills Fail to Compose: Compatibility and Retention in Language Models（当技能无法组合：语言模型中的兼容性与保留能力）</strong></h2>
+<h4>核心观点：学会单项技能，并不意味着能够构建可复用的技能库。单项任务表现优异，不能保证技能之间具备可组合的接口。</h4>
+<h4>研究方法与主要发现：研究在冻结的语言模型上，考察独立学习的软提示技能，并预先提供技能身份与执行顺序。在四组数字任务和三个记录编辑模型上，单次调用的平均技能组合准确率最高仅为7.6%；通过两次调用增加计算并显式输出中间结果后，准确率达到88.2%—100%。中性插入训练虽能增强稳健性，但仍存在明显的技能干扰；在四组数字任务中的两组上，仅凭提示块长度和逐词元范数无法解释这些干扰。</h4>
+<h4>兼容性与保留问题：执行相同操作的技能块也未必可以互换。在两个Qwen模型上的事后测试中，将训练时配合使用的冻结技能块替换为独立学习的同操作技能块后，组合准确率中位数分别从98.0%和95.3%降至12.7%和0.5%，尽管所有替换技能单独执行时的准确率均不低于90%。修复组合表现还可能损害原有技能；在Qwen2.5-0.5B上，复习训练能够改善技能保留，但迁移能力仍然有限。</h4>
+<h4>研究启示：内部干预实验缩小了可能的解释范围，但尚未发现统一的失败机制。构建面向自我演化智能体的技能库时，除技能习得外，还应同步评估技能之间的兼容性、原有技能的保留能力及迁移能力。代码：https://github.com/YanLin-Quinne/SkillCompatibility。</h4>
 <hr style="border: 0; height: 1px; background-color: #eee; margin: 20px 0;">
-本站仅限主流 Coding 客户端/CLI 使用，支持：Codex、Claude Code、OpenCode、Magpie、DeepSeek Harness、ZCode、Pi、Oh My Pi。当前客户端不支持。
+<h2><strong>Same Tokenizer, Better Tokens: Choosing Image Tokens by MAP Inference（相同分词器，更优视觉词元：通过最大后验推断选择图像词元）</strong></h2>
+<h4>离散视觉词元既用于图像重建，也作为自回归图像生成模型的训练目标。传统向量量化分词器为每个编码特征独立选择最近的码字，但解码器会联合使用这些码字，因此局部最优的选择未必能获得最佳整体重建效果。论文通过对重建损失建立局部模型，将词元选择转化为目标与度量均依赖于解码器的最近向量问题；在所测试的冻结分词器上，仅优化重建的搜索就能提升峰值信噪比（PSNR）。</h4>
+<h4>作者提出 RecaP（重建与可预测性），在保持分词器参数不变的情况下，兼顾图像重建保真度与词元序列在预训练自回归先验下的概率，选择既能准确重建、又更易预测的词元序列。核心观点是：不同词元序列可能具有相近的重建质量，因此可以在保留重建质量的同时，提高序列的可预测性。</h4>
+<h4>ImageNet 实验表明，相比使用最近邻词元训练，使用 RecaP 词元训练的 LlamaGen GPT-B 在训练早期、以训练图像为参照评估时，获得了更低的 FID；以留出图像为参照时，优势较小。在 ImageNet 子集上，加入自回归先验可在重建 FID 相近的条件下改善生成质量。</h4>
+<h4>代码：<a href="https://github.com/gmum/recap">https://github.com/gmum/recap</a></h4>
 <hr style="border: 0; height: 1px; background-color: #eee; margin: 20px 0;">
-本站仅限主流 Coding 客户端/CLI 使用，支持：Codex、Claude Code、OpenCode、Magpie、DeepSeek Harness、ZCode、Pi、Oh My Pi。当前客户端不支持。
+<h2><strong>Measuring Answer-Gate Selection in Multimodal Self-Training: Held-Out Accuracy on Generated Counting Tasks（多模态自训练中的答案门控选择测量：生成式计数任务上的留出准确率）</strong></h2>
+<h4>研究比较了六种答案准入规则，在固定提议模型、学习模型、更新方案、单轮训练及48个样本的设置下，评估两项程序生成的计数任务。五组排序结果显示，相较于自检规则，InternVL 2B 的留出准确率在形状任务上平均高6.6%（范围：2.2%至12.3%），在颜色任务上平均高1.5%（范围：−2.1%至8.1%）；随机规则与自检规则的差值分别为+2.3%和−0.6%。在一项诊断中，将提议模型的目标替换为程序生成的目标后，自检规则的留出准确率在形状和颜色任务上分别提高18.4%和8.6%。研究指出，答案是否准入、所选目标的准确率，以及准入规则对后续训练的效用，应分别衡量。</h4>
 <hr style="border: 0; height: 1px; background-color: #eee; margin: 20px 0;">
-本站仅限主流 Coding 客户端/CLI 使用，支持：Codex、Claude Code、OpenCode、Magpie、DeepSeek Harness、ZCode、Pi、Oh My Pi。当前客户端不支持。
-<hr style="border: 0; height: 1px; background-color: #eee; margin: 20px 0;">
-本站仅限主流 Coding 客户端/CLI 使用，支持：Codex、Claude Code、OpenCode、Magpie、DeepSeek Harness、ZCode、Pi、Oh My Pi。当前客户端不支持。</div>
+<h2><strong>Evaluating Large Language Models on conversational African American English: Feature classification and next-turn generation（评估大语言模型对非裔美国英语会话的处理能力：特征分类与下一轮对话生成）</strong></h2>
+<h4>研究背景：大语言模型常误解或错误呈现非裔美国英语（AAE）等不同于主流美国英语的语言变体，而既有评估多依赖合成、风格化或脱离语境的数据。本研究采用真实会话，评估模型在聊天机器人应用场景中理解和生成AAE的能力。</h4>
+<h4>研究方法：从区域非裔美国语言语料库（CORAAL）随机抽取100个六轮对话片段，对比开启与关闭推理的Gemini 2.5 Flash及GPT-4.1 mini。评估包括两项任务：依据人工标注识别五类AAE形态句法特征；生成符合语境的下一轮对话，并考察AAE特征频率、输出多样性（Self-BLEU）和语用质量。</h4>
+<h4>核心发现：开启推理的Gemini在特征识别任务中明显领先，宏平均F1达到0.91，优于其他模型及经过微调的BERT基线。然而，所有模型生成的AAE特征均少于真实说话者，且续写内容较为雷同；其中，开启推理的Gemini生成的AAE特征最少，输出多样性也最低。</h4>
+<h4>核心结论：能够识别AAE，并不意味着模型会在生成时自发使用AAE。弥合这一差距，需要从预训练与对齐数据入手，改善数据对方言差异的呈现与覆盖。</h4></div>
